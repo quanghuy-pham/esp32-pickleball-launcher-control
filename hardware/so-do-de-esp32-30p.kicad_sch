@@ -1,0 +1,4015 @@
+(kicad_sch
+  (version 20231120)
+  (generator "eeschema")
+  (generator_version "8.0")
+  (uuid "2488c41e-d9da-438d-8529-e8e31152f923")
+  (paper "A3")
+  (title_block
+    (title "SO DO DAU NOI - DE ESP32 30P (CAM THANG, KHONG TU/TRO)")
+    (date "2026-11-04")
+    (rev "1.0")
+    (comment 1 "LM2596 5.0V -> chan 5V cua de | Jumper vang = 3.3V | Dupont tu hang G-V-S")
+    (comment 2 "Nguon to ong 24V | De ESP32 30P | 3x BTS7960 | TB6600 | 3 Motor DC + Nema 17")
+  )
+  (lib_symbols
+    (symbol "Custom:NGUON_TO_ONG_24V"
+      (pin_names
+        (offset 1.016)
+      )
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "PSU"
+        (at 0 21.59 0)
+        (effects
+          (font
+            (size 1.35 1.35)
+            (bold yes)
+          )
+        )
+      )
+      (property "Value" "NGUON_TO_ONG_24V"
+        (at 0 -21.59 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (hide yes)
+        )
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (hide yes)
+        )
+      )
+      (symbol "NGUON_TO_ONG_24V_0_1"
+        (rectangle
+          (start -15.24 17.78)
+          (end 15.24 -17.78)
+          (stroke
+            (width 0.35)
+            (type default)
+          )
+          (fill
+            (type background)
+          )
+        )
+      )
+      (symbol "NGUON_TO_ONG_24V_1_1"
+        (pin passive line
+          (at 20.32 12.7 180)
+          (length 5.08)
+          (name "V+1"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 20.32 7.62 180)
+          (length 5.08)
+          (name "V-1"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 20.32 2.54 180)
+          (length 5.08)
+          (name "V+2"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 20.32 -2.54 180)
+          (length 5.08)
+          (name "V-2"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "4"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 20.32 -7.62 180)
+          (length 5.08)
+          (name "V+3"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "5"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 20.32 -12.7 180)
+          (length 5.08)
+          (name "V-3"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "6"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+      )
+    )
+    (symbol "Custom:LM2596_HA_AP"
+      (pin_names
+        (offset 1.016)
+      )
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "BUCK"
+        (at 0 11.43 0)
+        (effects
+          (font
+            (size 1.35 1.35)
+            (bold yes)
+          )
+        )
+      )
+      (property "Value" "LM2596_HA_AP"
+        (at 0 -11.43 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (hide yes)
+        )
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (hide yes)
+        )
+      )
+      (symbol "LM2596_HA_AP_0_1"
+        (rectangle
+          (start -12.7 7.62)
+          (end 12.7 -7.62)
+          (stroke
+            (width 0.35)
+            (type default)
+          )
+          (fill
+            (type background)
+          )
+        )
+      )
+      (symbol "LM2596_HA_AP_1_1"
+        (pin passive line
+          (at -17.78 2.54 0)
+          (length 5.08)
+          (name "IN+"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -17.78 -2.54 0)
+          (length 5.08)
+          (name "IN-"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 17.78 2.54 180)
+          (length 5.08)
+          (name "OUT+(5.0V)"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 17.78 -2.54 180)
+          (length 5.08)
+          (name "OUT-"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "4"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+      )
+    )
+    (symbol "Custom:DE_ESP32_30P"
+      (pin_names
+        (offset 1.016)
+      )
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "DE"
+        (at 0 97.79 0)
+        (effects
+          (font
+            (size 1.35 1.35)
+            (bold yes)
+          )
+        )
+      )
+      (property "Value" "DE_ESP32_30P"
+        (at 0 -97.79 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (hide yes)
+        )
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (hide yes)
+        )
+      )
+      (symbol "DE_ESP32_30P_0_1"
+        (rectangle
+          (start -20.32 93.98)
+          (end 20.32 -93.98)
+          (stroke
+            (width 0.35)
+            (type default)
+          )
+          (fill
+            (type background)
+          )
+        )
+      )
+      (symbol "DE_ESP32_30P_1_1"
+        (pin passive line
+          (at -25.4 27.94 0)
+          (length 5.08)
+          (name "5V(IN)"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -25.4 22.86 0)
+          (length 5.08)
+          (name "GND"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -25.4 10.16 0)
+          (length 5.08)
+          (name "JACK_DC(6.5-16V)"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -25.4 5.08 0)
+          (length 5.08)
+          (name "USB-C(5V)"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "4"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 86.36 180)
+          (length 5.08)
+          (name "GPIO25-S"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "5"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 83.82 180)
+          (length 5.08)
+          (name "GPIO25-V(3.3V)"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "6"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 81.28 180)
+          (length 5.08)
+          (name "GPIO25-G"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "7"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 76.2 180)
+          (length 5.08)
+          (name "GPIO27-S"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "8"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 73.66 180)
+          (length 5.08)
+          (name "GPIO27-V(3.3V)"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "9"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 71.12 180)
+          (length 5.08)
+          (name "GPIO27-G"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "10"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 40.64 180)
+          (length 5.08)
+          (name "GPIO26-S"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "11"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 38.1 180)
+          (length 5.08)
+          (name "GPIO26-V(3.3V)"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "12"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 35.56 180)
+          (length 5.08)
+          (name "GPIO26-G"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "13"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 30.48 180)
+          (length 5.08)
+          (name "GPIO13-S"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "14"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 27.94 180)
+          (length 5.08)
+          (name "GPIO13-V(3.3V)"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "15"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 25.4 180)
+          (length 5.08)
+          (name "GPIO13-G"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "16"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 -5.08 180)
+          (length 5.08)
+          (name "GPIO32-S"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "17"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 -7.62 180)
+          (length 5.08)
+          (name "GPIO32-V(3.3V)"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "18"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 -10.16 180)
+          (length 5.08)
+          (name "GPIO32-G"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "19"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 -15.24 180)
+          (length 5.08)
+          (name "GPIO33-S"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "20"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 -17.78 180)
+          (length 5.08)
+          (name "GPIO33-V(3.3V)"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "21"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 -20.32 180)
+          (length 5.08)
+          (name "GPIO33-G"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "22"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 -25.4 180)
+          (length 5.08)
+          (name "GPIO4-S"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "23"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 -27.94 180)
+          (length 5.08)
+          (name "GPIO4-V(3.3V)"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "24"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 -30.48 180)
+          (length 5.08)
+          (name "GPIO4-G"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "25"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 -60.96 180)
+          (length 5.08)
+          (name "GPIO18-S"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "26"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 -63.5 180)
+          (length 5.08)
+          (name "GPIO18-V(3.3V)"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "27"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 -66.04 180)
+          (length 5.08)
+          (name "GPIO18-G"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "28"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 -71.12 180)
+          (length 5.08)
+          (name "GPIO19-S"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "29"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 -73.66 180)
+          (length 5.08)
+          (name "GPIO19-V(3.3V)"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "30"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 -76.2 180)
+          (length 5.08)
+          (name "GPIO19-G"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "31"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 -81.28 180)
+          (length 5.08)
+          (name "GPIO21-S"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "32"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 -83.82 180)
+          (length 5.08)
+          (name "GPIO21-V(3.3V)"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "33"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 25.4 -86.36 180)
+          (length 5.08)
+          (name "GPIO21-G"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "34"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+      )
+    )
+    (symbol "Custom:BTS7960_1_CHIEU"
+      (pin_names
+        (offset 1.016)
+      )
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "BTS"
+        (at 0 19.05 0)
+        (effects
+          (font
+            (size 1.35 1.35)
+            (bold yes)
+          )
+        )
+      )
+      (property "Value" "BTS7960_1_CHIEU"
+        (at 0 -19.05 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (hide yes)
+        )
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (hide yes)
+        )
+      )
+      (symbol "BTS7960_1_CHIEU_0_1"
+        (rectangle
+          (start -15.24 15.24)
+          (end 15.24 -15.24)
+          (stroke
+            (width 0.35)
+            (type default)
+          )
+          (fill
+            (type background)
+          )
+        )
+      )
+      (symbol "BTS7960_1_CHIEU_1_1"
+        (pin passive line
+          (at -20.32 10.16 0)
+          (length 5.08)
+          (name "RPWM"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -20.32 7.62 0)
+          (length 5.08)
+          (name "VCC"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -20.32 5.08 0)
+          (length 5.08)
+          (name "GND"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -20.32 0 0)
+          (length 5.08)
+          (name "R_EN"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "4"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -20.32 -2.54 0)
+          (length 5.08)
+          (name "L_EN"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "5"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -20.32 -5.08 0)
+          (length 5.08)
+          (name "LPWM"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "6"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -20.32 -10.16 0)
+          (length 5.08)
+          (name "R_IS"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "7"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -20.32 -12.7 0)
+          (length 5.08)
+          (name "L_IS"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "8"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 20.32 10.16 180)
+          (length 5.08)
+          (name "B+(24V)"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "9"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 20.32 5.08 180)
+          (length 5.08)
+          (name "B-(GND)"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "10"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 20.32 -2.54 180)
+          (length 5.08)
+          (name "M+"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "11"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 20.32 -7.62 180)
+          (length 5.08)
+          (name "M-"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "12"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+      )
+    )
+    (symbol "Custom:BTS7960_DAO_CHIEU"
+      (pin_names
+        (offset 1.016)
+      )
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "BTS"
+        (at 0 24.13 0)
+        (effects
+          (font
+            (size 1.35 1.35)
+            (bold yes)
+          )
+        )
+      )
+      (property "Value" "BTS7960_DAO_CHIEU"
+        (at 0 -24.13 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (hide yes)
+        )
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (hide yes)
+        )
+      )
+      (symbol "BTS7960_DAO_CHIEU_0_1"
+        (rectangle
+          (start -15.24 20.32)
+          (end 15.24 -20.32)
+          (stroke
+            (width 0.35)
+            (type default)
+          )
+          (fill
+            (type background)
+          )
+        )
+      )
+      (symbol "BTS7960_DAO_CHIEU_1_1"
+        (pin passive line
+          (at -20.32 15.24 0)
+          (length 5.08)
+          (name "RPWM"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -20.32 12.7 0)
+          (length 5.08)
+          (name "VCC"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -20.32 10.16 0)
+          (length 5.08)
+          (name "GND"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -20.32 5.08 0)
+          (length 5.08)
+          (name "LPWM"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "6"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -20.32 -5.08 0)
+          (length 5.08)
+          (name "R_EN"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "4"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -20.32 -7.62 0)
+          (length 5.08)
+          (name "L_EN"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "5"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -20.32 -12.7 0)
+          (length 5.08)
+          (name "R_IS"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "7"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -20.32 -15.24 0)
+          (length 5.08)
+          (name "L_IS"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "8"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 20.32 15.24 180)
+          (length 5.08)
+          (name "B+(24V)"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "9"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 20.32 10.16 180)
+          (length 5.08)
+          (name "B-(GND)"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "10"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 20.32 2.54 180)
+          (length 5.08)
+          (name "M+"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "11"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 20.32 -2.54 180)
+          (length 5.08)
+          (name "M-"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "12"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+      )
+    )
+    (symbol "Custom:MOTOR_DC"
+      (pin_names
+        (offset 1.016)
+      )
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "M"
+        (at 0 11.43 0)
+        (effects
+          (font
+            (size 1.35 1.35)
+            (bold yes)
+          )
+        )
+      )
+      (property "Value" "MOTOR_DC"
+        (at 0 -11.43 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (hide yes)
+        )
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (hide yes)
+        )
+      )
+      (symbol "MOTOR_DC_0_1"
+        (rectangle
+          (start -12.7 7.62)
+          (end 12.7 -7.62)
+          (stroke
+            (width 0.35)
+            (type default)
+          )
+          (fill
+            (type background)
+          )
+        )
+      )
+      (symbol "MOTOR_DC_1_1"
+        (pin passive line
+          (at -17.78 2.54 0)
+          (length 5.08)
+          (name "M+"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -17.78 -2.54 0)
+          (length 5.08)
+          (name "M-"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+      )
+    )
+    (symbol "Custom:DRIVER_TB6600"
+      (pin_names
+        (offset 1.016)
+      )
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "TB"
+        (at 0 21.59 0)
+        (effects
+          (font
+            (size 1.35 1.35)
+            (bold yes)
+          )
+        )
+      )
+      (property "Value" "DRIVER_TB6600"
+        (at 0 -21.59 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (hide yes)
+        )
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (hide yes)
+        )
+      )
+      (symbol "DRIVER_TB6600_0_1"
+        (rectangle
+          (start -15.24 17.78)
+          (end 15.24 -17.78)
+          (stroke
+            (width 0.35)
+            (type default)
+          )
+          (fill
+            (type background)
+          )
+        )
+      )
+      (symbol "DRIVER_TB6600_1_1"
+        (pin passive line
+          (at -20.32 12.7 0)
+          (length 5.08)
+          (name "PUL+"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -20.32 7.62 0)
+          (length 5.08)
+          (name "PUL-"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -20.32 2.54 0)
+          (length 5.08)
+          (name "DIR+"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -20.32 -2.54 0)
+          (length 5.08)
+          (name "DIR-"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "4"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -20.32 -7.62 0)
+          (length 5.08)
+          (name "ENA+"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "5"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -20.32 -12.7 0)
+          (length 5.08)
+          (name "ENA-"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "6"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 20.32 12.7 180)
+          (length 5.08)
+          (name "VCC(24V)"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "7"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 20.32 7.62 180)
+          (length 5.08)
+          (name "GND"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "8"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 20.32 0 180)
+          (length 5.08)
+          (name "A+"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "9"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 20.32 -2.54 180)
+          (length 5.08)
+          (name "A-"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "10"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 20.32 -7.62 180)
+          (length 5.08)
+          (name "B+"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "11"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 20.32 -10.16 180)
+          (length 5.08)
+          (name "B-"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "12"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+      )
+    )
+    (symbol "Custom:STEPPER_NEMA17"
+      (pin_names
+        (offset 1.016)
+      )
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "M"
+        (at 0 13.97 0)
+        (effects
+          (font
+            (size 1.35 1.35)
+            (bold yes)
+          )
+        )
+      )
+      (property "Value" "STEPPER_NEMA17"
+        (at 0 -13.97 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (hide yes)
+        )
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (hide yes)
+        )
+      )
+      (symbol "STEPPER_NEMA17_0_1"
+        (rectangle
+          (start -12.7 10.16)
+          (end 12.7 -10.16)
+          (stroke
+            (width 0.35)
+            (type default)
+          )
+          (fill
+            (type background)
+          )
+        )
+      )
+      (symbol "STEPPER_NEMA17_1_1"
+        (pin passive line
+          (at -17.78 5.08 0)
+          (length 5.08)
+          (name "A+"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -17.78 2.54 0)
+          (length 5.08)
+          (name "A-"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -17.78 -2.54 0)
+          (length 5.08)
+          (name "B+"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at -17.78 -5.08 0)
+          (length 5.08)
+          (name "B-"
+            (effects
+              (font
+                (size 1.15 1.15)
+                (bold yes)
+              )
+            )
+          )
+          (number "4"
+            (effects
+              (font
+                (size 1.0 1.0)
+              )
+            )
+          )
+        )
+      )
+    )
+  )
+  (symbol
+    (lib_id "Custom:NGUON_TO_ONG_24V")
+    (at 27.94 101.6 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid "c95221d9-f0a5-4d54-aa77-7a61fe8a4e55")
+    (property "Reference" "PSU1"
+      (at 27.94 80.01 0)
+      (effects
+        (font
+          (size 1.35 1.35)
+          (bold yes)
+        )
+      )
+    )
+    (property "Value" "NGUON TO ONG 24V (20-30A)"
+      (at 27.94 123.19 0)
+      (effects
+        (font
+          (size 1.2 1.2)
+        )
+      )
+    )
+    (property "Footprint" ""
+      (at 27.94 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Datasheet" "~"
+      (at 27.94 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (pin "1"
+      (uuid "41883a9f-79a7-407d-99a4-850ec9b4042c")
+    )
+    (pin "2"
+      (uuid "0148037b-b0fc-4cf5-98b1-c8cff3bbe929")
+    )
+    (pin "3"
+      (uuid "ff7ff9e0-5cb3-4455-9055-09f695777b36")
+    )
+    (pin "4"
+      (uuid "d1c56442-1b09-45de-9cb7-276e0e63f3a1")
+    )
+    (pin "5"
+      (uuid "ac92fe3c-27f0-455d-afa8-c4b4c2cb9e0a")
+    )
+    (pin "6"
+      (uuid "01e37d0e-8807-4fb0-af5f-b238f44ae0aa")
+    )
+    (instances
+      (project "so-do-de-esp32-30p"
+        (path "/2488c41e-d9da-438d-8529-e8e31152f923"
+          (reference "PSU1")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol
+    (lib_id "Custom:LM2596_HA_AP")
+    (at 81.28 111.76 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid "29e360af-477f-4e52-945f-641ff6e274d5")
+    (property "Reference" "BUCK1"
+      (at 81.28 100.33 0)
+      (effects
+        (font
+          (size 1.35 1.35)
+          (bold yes)
+        )
+      )
+    )
+    (property "Value" "LM2596 (24V -> 5.0V)"
+      (at 81.28 123.19 0)
+      (effects
+        (font
+          (size 1.2 1.2)
+        )
+      )
+    )
+    (property "Footprint" ""
+      (at 81.28 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Datasheet" "~"
+      (at 81.28 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (pin "1"
+      (uuid "545751ed-67af-40fb-81c9-092bb660db73")
+    )
+    (pin "2"
+      (uuid "f7d6a39d-0f06-4369-99e9-9e3d73e9ade3")
+    )
+    (pin "3"
+      (uuid "27b0130c-c45f-473d-acf7-c721f93beca4")
+    )
+    (pin "4"
+      (uuid "31190ae6-055d-4c24-b0b1-a68c027fa876")
+    )
+    (instances
+      (project "so-do-de-esp32-30p"
+        (path "/2488c41e-d9da-438d-8529-e8e31152f923"
+          (reference "BUCK1")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol
+    (lib_id "Custom:DE_ESP32_30P")
+    (at 147.32 137.16 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid "1679524e-d224-430a-8597-b6d6bef2ce88")
+    (property "Reference" "DE1"
+      (at 147.32 39.37 0)
+      (effects
+        (font
+          (size 1.35 1.35)
+          (bold yes)
+        )
+      )
+    )
+    (property "Value" "DE ESP32 30P + ESP32 DEVKIT V1"
+      (at 147.32 234.95 0)
+      (effects
+        (font
+          (size 1.2 1.2)
+        )
+      )
+    )
+    (property "Footprint" ""
+      (at 147.32 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Datasheet" "~"
+      (at 147.32 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (pin "1"
+      (uuid "038ca7ba-02d5-4dfd-adda-61cd6e762c9d")
+    )
+    (pin "2"
+      (uuid "e2b1185d-8077-4a14-b8a5-5f6081a5a2e3")
+    )
+    (pin "3"
+      (uuid "95b06638-8fd8-4df4-8e59-823815417f8f")
+    )
+    (pin "4"
+      (uuid "4ee9d20c-5b0a-4511-8255-1e1353eb843c")
+    )
+    (pin "5"
+      (uuid "4bbeef56-319c-40dc-86c9-d4ead11a00c3")
+    )
+    (pin "6"
+      (uuid "dcc450e6-57e2-484c-9de5-5d49de0e253d")
+    )
+    (pin "7"
+      (uuid "115bbb6c-ec46-40cd-b832-a71245c4f658")
+    )
+    (pin "8"
+      (uuid "6e0d252a-6446-46c2-ad80-42cca9efd164")
+    )
+    (pin "9"
+      (uuid "270adbfd-a1d9-412f-bf1c-1807a38e250d")
+    )
+    (pin "10"
+      (uuid "beb3d34f-30f2-4896-945d-216aebd3d616")
+    )
+    (pin "11"
+      (uuid "cd26c9b4-ac7c-45d2-9152-a1cdc74c1552")
+    )
+    (pin "12"
+      (uuid "50af98e8-e5bf-4ea3-99c3-fc961a7085a5")
+    )
+    (pin "13"
+      (uuid "ca13f7a9-2d50-494a-9d6b-30bf8e1af0bb")
+    )
+    (pin "14"
+      (uuid "cf9c090c-d17c-486c-8023-5d3021a465e8")
+    )
+    (pin "15"
+      (uuid "29e7849b-bbec-4eeb-b1f7-e461eb494b26")
+    )
+    (pin "16"
+      (uuid "7d58c6ad-c830-4e8a-9be4-dd826d2fc6d7")
+    )
+    (pin "17"
+      (uuid "32e8b007-bf3c-4b68-8567-68c238c3cdda")
+    )
+    (pin "18"
+      (uuid "a63a6f2d-384e-42bd-9e37-a27a7e86c698")
+    )
+    (pin "19"
+      (uuid "503c2a61-564d-45ec-af9e-d2b91009b9d4")
+    )
+    (pin "20"
+      (uuid "9d0623d0-511e-4c4c-9ff5-078d481f8e10")
+    )
+    (pin "21"
+      (uuid "534f60e8-9d0b-4c76-b530-9c8649405fd7")
+    )
+    (pin "22"
+      (uuid "7d681b2e-9292-4ee4-9455-02cc06075763")
+    )
+    (pin "23"
+      (uuid "4fc1350f-26be-4c8c-a8e7-0602a8b544d0")
+    )
+    (pin "24"
+      (uuid "0bbb86ce-d19e-408c-9487-6284e12561ed")
+    )
+    (pin "25"
+      (uuid "6bd740ae-ac21-427a-b6b1-0effe581fc10")
+    )
+    (pin "26"
+      (uuid "39e81e4e-701a-4dcd-a15d-cef9f9ed83f1")
+    )
+    (pin "27"
+      (uuid "9ca630bd-308b-4e32-aa7c-7784ea4845e6")
+    )
+    (pin "28"
+      (uuid "b537e892-e4e4-401e-841a-8d6d58c05095")
+    )
+    (pin "29"
+      (uuid "b715efa0-bf4e-40d9-b225-52400e92966e")
+    )
+    (pin "30"
+      (uuid "b8bdaf0e-69f5-4593-8309-659de0386af2")
+    )
+    (pin "31"
+      (uuid "ba567ee5-e9db-4e05-a182-e12b1670ff1d")
+    )
+    (pin "32"
+      (uuid "252f0acc-6621-49b8-874e-03d20fe8d13e")
+    )
+    (pin "33"
+      (uuid "f592e577-c15d-4b80-94b9-00805aec2353")
+    )
+    (pin "34"
+      (uuid "2c37468d-7913-4192-8823-0e632d3df1c5")
+    )
+    (instances
+      (project "so-do-de-esp32-30p"
+        (path "/2488c41e-d9da-438d-8529-e8e31152f923"
+          (reference "DE1")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol
+    (lib_id "Custom:BTS7960_1_CHIEU")
+    (at 248.92 60.96 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid "96b39203-e051-4eac-b099-67f3930e450a")
+    (property "Reference" "BTS2"
+      (at 248.92 41.91 0)
+      (effects
+        (font
+          (size 1.35 1.35)
+          (bold yes)
+        )
+      )
+    )
+    (property "Value" "BTS7960 (MOTOR 2 - BANH BAN 1)"
+      (at 248.92 80.01 0)
+      (effects
+        (font
+          (size 1.2 1.2)
+        )
+      )
+    )
+    (property "Footprint" ""
+      (at 248.92 60.96 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Datasheet" "~"
+      (at 248.92 60.96 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (pin "1"
+      (uuid "1fe532d9-059e-422a-9285-e8f3cc0caf67")
+    )
+    (pin "2"
+      (uuid "e7867778-4bef-441f-bff3-c4433316b98e")
+    )
+    (pin "3"
+      (uuid "52fd2aea-36e0-42a9-9f02-820d2887ee72")
+    )
+    (pin "4"
+      (uuid "8a8c30a1-ea75-4028-b070-7b7048e552a2")
+    )
+    (pin "5"
+      (uuid "2c496852-6bc1-4d44-ba13-cdbaa04cbc0f")
+    )
+    (pin "6"
+      (uuid "184b6eae-8aae-45ab-aa26-ed1f09912176")
+    )
+    (pin "7"
+      (uuid "b019d0d5-37de-4d8d-8d82-6283ad9ec8a8")
+    )
+    (pin "8"
+      (uuid "2ef056c3-58e0-4ad2-8509-4e52f34b7a52")
+    )
+    (pin "9"
+      (uuid "3c79ec51-61cc-459c-992a-a610d2344069")
+    )
+    (pin "10"
+      (uuid "980b50a5-6d5f-4b93-88e7-0048f2241154")
+    )
+    (pin "11"
+      (uuid "a5a195f4-c770-4c71-a3e9-28e2b4c122f7")
+    )
+    (pin "12"
+      (uuid "b30f8e1d-bdcd-4bb7-a37a-88bb25431bf8")
+    )
+    (instances
+      (project "so-do-de-esp32-30p"
+        (path "/2488c41e-d9da-438d-8529-e8e31152f923"
+          (reference "BTS2")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol
+    (lib_id "Custom:BTS7960_1_CHIEU")
+    (at 248.92 106.68 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid "a7eb8fb8-6052-417b-95c0-cb91efb2f00c")
+    (property "Reference" "BTS3"
+      (at 248.92 87.63 0)
+      (effects
+        (font
+          (size 1.35 1.35)
+          (bold yes)
+        )
+      )
+    )
+    (property "Value" "BTS7960 (MOTOR 3 - BANH BAN 2)"
+      (at 248.92 125.73 0)
+      (effects
+        (font
+          (size 1.2 1.2)
+        )
+      )
+    )
+    (property "Footprint" ""
+      (at 248.92 106.68 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Datasheet" "~"
+      (at 248.92 106.68 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (pin "1"
+      (uuid "82dd2d10-515a-457b-ae84-78b2c4571401")
+    )
+    (pin "2"
+      (uuid "494832bd-1ad6-41be-a3c7-a1617e9dc0c7")
+    )
+    (pin "3"
+      (uuid "0afbec7e-f9b7-4ab6-bc04-573db1db3f0d")
+    )
+    (pin "4"
+      (uuid "35336872-6ab2-4d25-b699-6d7f73f6c536")
+    )
+    (pin "5"
+      (uuid "ce40ea88-cc0f-4d61-af33-38e299e0e254")
+    )
+    (pin "6"
+      (uuid "eadf89f4-9f18-456e-b0cd-e766426b1e0c")
+    )
+    (pin "7"
+      (uuid "8afa0a69-d4cf-48fe-b809-6235b0c8b180")
+    )
+    (pin "8"
+      (uuid "69e477cb-fc54-42cc-be0b-a9028a3ae8de")
+    )
+    (pin "9"
+      (uuid "d2a4aa32-9c87-459e-ba8f-bc732698c79a")
+    )
+    (pin "10"
+      (uuid "34a499a2-121a-4902-b084-a83b7682f8aa")
+    )
+    (pin "11"
+      (uuid "5570f977-78bb-4aaa-beb5-828ccd282987")
+    )
+    (pin "12"
+      (uuid "12a27cdc-6eda-45f0-85d2-c70012f122ab")
+    )
+    (instances
+      (project "so-do-de-esp32-30p"
+        (path "/2488c41e-d9da-438d-8529-e8e31152f923"
+          (reference "BTS3")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol
+    (lib_id "Custom:BTS7960_DAO_CHIEU")
+    (at 248.92 157.48 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid "ab15e6e6-eb9d-4385-a044-0c48d3041334")
+    (property "Reference" "BTS1"
+      (at 248.92 133.35 0)
+      (effects
+        (font
+          (size 1.35 1.35)
+          (bold yes)
+        )
+      )
+    )
+    (property "Value" "BTS7960 (MOTOR 1 - PHEU JGB37)"
+      (at 248.92 181.61 0)
+      (effects
+        (font
+          (size 1.2 1.2)
+        )
+      )
+    )
+    (property "Footprint" ""
+      (at 248.92 157.48 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Datasheet" "~"
+      (at 248.92 157.48 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (pin "1"
+      (uuid "245adb21-1451-4137-94fe-d5f204a668f9")
+    )
+    (pin "2"
+      (uuid "c07f7afc-f61f-4a66-8e5a-4834f2519c30")
+    )
+    (pin "3"
+      (uuid "0d957fdb-1465-4db9-b0a6-c44d8837875f")
+    )
+    (pin "6"
+      (uuid "a043e9ff-d583-425c-8c9f-e9e5265fdc20")
+    )
+    (pin "4"
+      (uuid "1989bdd0-9222-4ede-9e8b-e90c3ac21009")
+    )
+    (pin "5"
+      (uuid "4f2da564-d468-4f02-adfa-ab7bdcf06798")
+    )
+    (pin "7"
+      (uuid "b02a8541-2830-47a7-9566-7317ad1db4b8")
+    )
+    (pin "8"
+      (uuid "1f10d6cd-f007-4dc3-b201-ed3bd7334875")
+    )
+    (pin "9"
+      (uuid "b5afcb38-33fb-4df0-912b-aa63ca8eb35b")
+    )
+    (pin "10"
+      (uuid "836fa616-f9b7-45ee-8807-f1214aa54438")
+    )
+    (pin "11"
+      (uuid "53735830-1ae6-464a-a0f5-ac50bede2a80")
+    )
+    (pin "12"
+      (uuid "9e41498e-e89a-47cd-bf5b-d7dc1cf5b800")
+    )
+    (instances
+      (project "so-do-de-esp32-30p"
+        (path "/2488c41e-d9da-438d-8529-e8e31152f923"
+          (reference "BTS1")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol
+    (lib_id "Custom:MOTOR_DC")
+    (at 314.96 66.04 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid "6ef505fa-4c83-4137-9878-3cc1d84ab53c")
+    (property "Reference" "M2"
+      (at 314.96 77.47 0)
+      (effects
+        (font
+          (size 1.35 1.35)
+          (bold yes)
+        )
+      )
+    )
+    (property "Value" "MOTOR 2: DC 895 #1 (LENH 2.xx)"
+      (at 314.96 81.28 0)
+      (effects
+        (font
+          (size 1.2 1.2)
+        )
+      )
+    )
+    (property "Footprint" ""
+      (at 314.96 66.04 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Datasheet" "~"
+      (at 314.96 66.04 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (pin "1"
+      (uuid "5dc45cba-0912-4bcb-ad38-e8541368aecb")
+    )
+    (pin "2"
+      (uuid "d64045ac-f83e-495e-ba40-1629c9674ded")
+    )
+    (instances
+      (project "so-do-de-esp32-30p"
+        (path "/2488c41e-d9da-438d-8529-e8e31152f923"
+          (reference "M2")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol
+    (lib_id "Custom:MOTOR_DC")
+    (at 314.96 111.76 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid "38e98b59-dd39-4741-afd3-5cea60a440a8")
+    (property "Reference" "M3"
+      (at 314.96 123.19 0)
+      (effects
+        (font
+          (size 1.35 1.35)
+          (bold yes)
+        )
+      )
+    )
+    (property "Value" "MOTOR 3: DC 895 #2 - DAO M+/M- (LENH 3.xx)"
+      (at 314.96 127 0)
+      (effects
+        (font
+          (size 1.2 1.2)
+        )
+      )
+    )
+    (property "Footprint" ""
+      (at 314.96 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Datasheet" "~"
+      (at 314.96 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (pin "1"
+      (uuid "927ca30b-84a8-48b1-919e-ff5267a42037")
+    )
+    (pin "2"
+      (uuid "a4d47528-c64c-426a-82a6-af053055c992")
+    )
+    (instances
+      (project "so-do-de-esp32-30p"
+        (path "/2488c41e-d9da-438d-8529-e8e31152f923"
+          (reference "M3")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol
+    (lib_id "Custom:MOTOR_DC")
+    (at 314.96 157.48 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid "e36578d8-6b0e-4839-9c03-f1a46e7a3318")
+    (property "Reference" "M1"
+      (at 314.96 168.91 0)
+      (effects
+        (font
+          (size 1.35 1.35)
+          (bold yes)
+        )
+      )
+    )
+    (property "Value" "MOTOR 1: JGB37-520 PHEU (LENH 1.xx)"
+      (at 314.96 172.72 0)
+      (effects
+        (font
+          (size 1.2 1.2)
+        )
+      )
+    )
+    (property "Footprint" ""
+      (at 314.96 157.48 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Datasheet" "~"
+      (at 314.96 157.48 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (pin "1"
+      (uuid "35095748-5903-4b3e-8d8a-8a62e5735b8b")
+    )
+    (pin "2"
+      (uuid "cf02ff8d-c1f4-4e3b-a984-0e0306d7f26d")
+    )
+    (instances
+      (project "so-do-de-esp32-30p"
+        (path "/2488c41e-d9da-438d-8529-e8e31152f923"
+          (reference "M1")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol
+    (lib_id "Custom:DRIVER_TB6600")
+    (at 248.92 210.82 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid "f57577e2-39b9-4acd-8221-7e3c4f81fd23")
+    (property "Reference" "TB1"
+      (at 248.92 189.23 0)
+      (effects
+        (font
+          (size 1.35 1.35)
+          (bold yes)
+        )
+      )
+    )
+    (property "Value" "DRIVER TB6600 (MOTOR 4)"
+      (at 248.92 232.41 0)
+      (effects
+        (font
+          (size 1.2 1.2)
+        )
+      )
+    )
+    (property "Footprint" ""
+      (at 248.92 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Datasheet" "~"
+      (at 248.92 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (pin "1"
+      (uuid "e4cd6633-e89e-4902-b2ed-6b4691a984ec")
+    )
+    (pin "2"
+      (uuid "80bc70b7-0add-4f88-8826-d62cf95ce8f1")
+    )
+    (pin "3"
+      (uuid "f9f85b61-4fdc-405f-b9a1-d7fea11d987e")
+    )
+    (pin "4"
+      (uuid "6d7c5317-9f5e-4c8d-bd89-7223ca306e45")
+    )
+    (pin "5"
+      (uuid "229c9517-7996-4813-ac5c-959cffc799d8")
+    )
+    (pin "6"
+      (uuid "62c06735-3cac-4732-9a00-ea74fb05bfca")
+    )
+    (pin "7"
+      (uuid "83414144-09ce-4359-9fd1-3c115dd50d33")
+    )
+    (pin "8"
+      (uuid "5bfdcdc7-338b-43a1-ae8c-4f71e6ad2e14")
+    )
+    (pin "9"
+      (uuid "d0ab03bb-8f1c-4a24-b716-75063bc6ac2c")
+    )
+    (pin "10"
+      (uuid "119de8e1-9325-4c62-a8ed-14b1567817e3")
+    )
+    (pin "11"
+      (uuid "9f0879e3-7947-43ae-9fc2-3628b37bd0ab")
+    )
+    (pin "12"
+      (uuid "a76fb47e-092b-41d9-97eb-e6fcaa59334d")
+    )
+    (instances
+      (project "so-do-de-esp32-30p"
+        (path "/2488c41e-d9da-438d-8529-e8e31152f923"
+          (reference "TB1")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol
+    (lib_id "Custom:STEPPER_NEMA17")
+    (at 314.96 215.9 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid "9ce82c3f-7526-454d-927f-cd579a729f31")
+    (property "Reference" "M4"
+      (at 314.96 229.87 0)
+      (effects
+        (font
+          (size 1.35 1.35)
+          (bold yes)
+        )
+      )
+    )
+    (property "Value" "MOTOR 4: NEMA 17 TRUC VIT (LENH 4.xx)"
+      (at 314.96 233.68 0)
+      (effects
+        (font
+          (size 1.2 1.2)
+        )
+      )
+    )
+    (property "Footprint" ""
+      (at 314.96 215.9 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (property "Datasheet" "~"
+      (at 314.96 215.9 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+        (hide yes)
+      )
+    )
+    (pin "1"
+      (uuid "86553286-a8fd-44e2-99af-b5b1719075c4")
+    )
+    (pin "2"
+      (uuid "0765608e-cfbe-41c2-b742-7460327ecb2d")
+    )
+    (pin "3"
+      (uuid "42cef5f4-4b33-422c-ae1e-8129488d6b19")
+    )
+    (pin "4"
+      (uuid "903312b6-afb0-42ac-b246-b501ac687073")
+    )
+    (instances
+      (project "so-do-de-esp32-30p"
+        (path "/2488c41e-d9da-438d-8529-e8e31152f923"
+          (reference "M4")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts
+      (xy 48.26 109.22) (xy 63.5 109.22)
+    )
+    (stroke
+      (width 0.4)
+      (type default)
+      (color 210 20 20 1)
+    )
+    (uuid "4778575f-0425-4e16-8d36-a0fbcf96be18")
+  )
+  (wire
+    (pts
+      (xy 48.26 114.3) (xy 63.5 114.3)
+    )
+    (stroke
+      (width 0.4)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "60538fb5-6fb3-4d63-b9b0-62b68e0f6baa")
+  )
+  (wire
+    (pts
+      (xy 99.06 109.22) (xy 121.92 109.22)
+    )
+    (stroke
+      (width 0.4)
+      (type default)
+      (color 230 105 0 1)
+    )
+    (uuid "3f326c7f-7ef3-4864-8515-c2038dbe535f")
+  )
+  (wire
+    (pts
+      (xy 99.06 114.3) (xy 121.92 114.3)
+    )
+    (stroke
+      (width 0.4)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "61987d92-f5bb-480e-b182-1695b37adb27")
+  )
+  (no_connect
+    (at 121.92 127)
+    (uuid "d700aff0-22ca-4861-8906-a7468e8ce45b")
+  )
+  (no_connect
+    (at 121.92 132.08)
+    (uuid "06bbeaf0-bc97-4606-b768-36f9f66a2199")
+  )
+  (wire
+    (pts
+      (xy 172.72 50.8) (xy 228.6 50.8)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 0 95 215 1)
+    )
+    (uuid "ea1fc573-59d0-4231-9189-2d5108ee99b1")
+  )
+  (wire
+    (pts
+      (xy 172.72 53.34) (xy 228.6 53.34)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 170 30 180 1)
+    )
+    (uuid "c1e67944-aa42-433b-9fe4-d339347146ea")
+  )
+  (wire
+    (pts
+      (xy 172.72 55.88) (xy 228.6 55.88)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "c0a6cab4-7c0c-4b1d-9492-21d11e3b362a")
+  )
+  (wire
+    (pts
+      (xy 172.72 60.96) (xy 228.6 60.96)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 0 145 65 1)
+    )
+    (uuid "0d428a99-6581-4ec1-a657-4563db7d0ccf")
+  )
+  (wire
+    (pts
+      (xy 172.72 63.5) (xy 228.6 63.5)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 170 30 180 1)
+    )
+    (uuid "0e923956-1056-4bb7-9c81-0f9d96e6275f")
+  )
+  (wire
+    (pts
+      (xy 172.72 66.04) (xy 228.6 66.04)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "facf7e0c-d0ac-4c8b-9d8f-5d2c99c6e76a")
+  )
+  (wire
+    (pts
+      (xy 172.72 96.52) (xy 228.6 96.52)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 0 95 215 1)
+    )
+    (uuid "bc8e9add-89c8-4a29-a167-afd488edbdb9")
+  )
+  (wire
+    (pts
+      (xy 172.72 99.06) (xy 228.6 99.06)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 170 30 180 1)
+    )
+    (uuid "cc80fc4a-fd0b-4166-8b6c-5664160323a9")
+  )
+  (wire
+    (pts
+      (xy 172.72 101.6) (xy 228.6 101.6)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "1d785890-9ee1-4e58-8e37-ace19836c95e")
+  )
+  (wire
+    (pts
+      (xy 172.72 106.68) (xy 228.6 106.68)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 0 145 65 1)
+    )
+    (uuid "248ee272-8a09-42b1-9117-37bd138bd002")
+  )
+  (wire
+    (pts
+      (xy 172.72 109.22) (xy 228.6 109.22)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 170 30 180 1)
+    )
+    (uuid "5f2371e5-c3c5-4e0a-8139-7f440e360982")
+  )
+  (wire
+    (pts
+      (xy 172.72 111.76) (xy 228.6 111.76)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "7e59cae7-fa14-40ca-bb6c-8754a4b01945")
+  )
+  (wire
+    (pts
+      (xy 172.72 142.24) (xy 228.6 142.24)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 0 95 215 1)
+    )
+    (uuid "8375c471-b868-47c9-a2ac-2f71afc3f585")
+  )
+  (wire
+    (pts
+      (xy 172.72 144.78) (xy 228.6 144.78)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 170 30 180 1)
+    )
+    (uuid "70f6abf3-4423-4da6-99ed-c7074fc3815d")
+  )
+  (wire
+    (pts
+      (xy 172.72 147.32) (xy 228.6 147.32)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "4b28ab01-6e8f-4f8d-bade-4e4e503076f1")
+  )
+  (wire
+    (pts
+      (xy 172.72 152.4) (xy 228.6 152.4)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 0 95 215 1)
+    )
+    (uuid "07215379-c3f7-4b2d-804d-4ece2ae95d9e")
+  )
+  (wire
+    (pts
+      (xy 172.72 162.56) (xy 228.6 162.56)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 0 145 65 1)
+    )
+    (uuid "9ac4c1c2-71f8-4d1b-8444-3bc5e85500b9")
+  )
+  (wire
+    (pts
+      (xy 172.72 165.1) (xy 228.6 165.1)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 170 30 180 1)
+    )
+    (uuid "a8927ef7-89e4-4b34-bf3e-8e4f153c8e6b")
+  )
+  (wire
+    (pts
+      (xy 172.72 198.12) (xy 228.6 198.12)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 0 95 215 1)
+    )
+    (uuid "5acbe8fa-6b2e-4179-8b2e-323669641b47")
+  )
+  (wire
+    (pts
+      (xy 172.72 203.2) (xy 228.6 203.2)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "d85c742d-bbcb-454f-bf91-df5f75b75500")
+  )
+  (wire
+    (pts
+      (xy 172.72 208.28) (xy 228.6 208.28)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 0 95 215 1)
+    )
+    (uuid "a388d86c-c36a-420d-834a-8ddfcd7537c1")
+  )
+  (wire
+    (pts
+      (xy 172.72 213.36) (xy 228.6 213.36)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "15a2a886-9d6d-49f6-b6d0-fc8580c90df9")
+  )
+  (wire
+    (pts
+      (xy 172.72 218.44) (xy 228.6 218.44)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 0 145 65 1)
+    )
+    (uuid "31f4471d-c89e-4be7-895b-5e561972c198")
+  )
+  (wire
+    (pts
+      (xy 172.72 223.52) (xy 228.6 223.52)
+    )
+    (stroke
+      (width 0.35)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "cb0cc2e5-87e1-45a2-ade1-7d57f315b7a1")
+  )
+  (no_connect
+    (at 172.72 154.94)
+    (uuid "4bad9b8d-9eb9-48c1-bf45-5e3f06ef0033")
+  )
+  (no_connect
+    (at 172.72 157.48)
+    (uuid "b47b2259-f996-4b8d-ab3e-420fe1e3c088")
+  )
+  (no_connect
+    (at 172.72 167.64)
+    (uuid "d0514486-3c4a-4572-a0e2-3501197c38e1")
+  )
+  (no_connect
+    (at 172.72 200.66)
+    (uuid "264c41ee-2b1b-42e1-a20f-f4aeb86ffc9a")
+  )
+  (no_connect
+    (at 172.72 210.82)
+    (uuid "bf2e4b63-28f1-4a39-a41b-bf16d14ed8ac")
+  )
+  (no_connect
+    (at 172.72 220.98)
+    (uuid "04255621-cccc-4967-b5f9-56e12e1d40ea")
+  )
+  (no_connect
+    (at 228.6 71.12)
+    (uuid "593f8d94-cd1f-4ab5-b4d9-c6285df82476")
+  )
+  (no_connect
+    (at 228.6 73.66)
+    (uuid "35d5b736-e947-48a3-bb9d-b3eaf52e45f2")
+  )
+  (no_connect
+    (at 228.6 116.84)
+    (uuid "806af7b3-48a0-41ae-90fd-be5f7272a7aa")
+  )
+  (no_connect
+    (at 228.6 119.38)
+    (uuid "7d02f2ad-e495-43d2-b99d-131bf3fa26c7")
+  )
+  (no_connect
+    (at 228.6 170.18)
+    (uuid "ae1db2f0-d02e-4bc5-99ee-b7f4ef745df7")
+  )
+  (no_connect
+    (at 228.6 172.72)
+    (uuid "e6a5ac98-a943-4add-bad5-0400d41d0bee")
+  )
+  (wire
+    (pts
+      (xy 269.24 63.5) (xy 297.18 63.5)
+    )
+    (stroke
+      (width 0.5)
+      (type default)
+      (color 165 42 42 1)
+    )
+    (uuid "077ef19e-de8b-41d6-99aa-fd53b44c4828")
+  )
+  (wire
+    (pts
+      (xy 269.24 68.58) (xy 297.18 68.58)
+    )
+    (stroke
+      (width 0.5)
+      (type default)
+      (color 25 60 130 1)
+    )
+    (uuid "52cc551d-138d-434c-aaee-c9ddfa98e26f")
+  )
+  (wire
+    (pts
+      (xy 269.24 109.22) (xy 297.18 109.22)
+    )
+    (stroke
+      (width 0.5)
+      (type default)
+      (color 165 42 42 1)
+    )
+    (uuid "06237104-4b78-462a-8c4b-6592f3a0bb4c")
+  )
+  (wire
+    (pts
+      (xy 269.24 114.3) (xy 297.18 114.3)
+    )
+    (stroke
+      (width 0.5)
+      (type default)
+      (color 25 60 130 1)
+    )
+    (uuid "88e23412-58b6-4d85-8135-6988df0260f6")
+  )
+  (wire
+    (pts
+      (xy 269.24 154.94) (xy 297.18 154.94)
+    )
+    (stroke
+      (width 0.5)
+      (type default)
+      (color 165 42 42 1)
+    )
+    (uuid "76765071-9b9c-4d95-a630-db472d0521fa")
+  )
+  (wire
+    (pts
+      (xy 269.24 160.02) (xy 297.18 160.02)
+    )
+    (stroke
+      (width 0.5)
+      (type default)
+      (color 25 60 130 1)
+    )
+    (uuid "66442a09-3598-4470-bfed-7f5e11c39403")
+  )
+  (wire
+    (pts
+      (xy 269.24 210.82) (xy 297.18 210.82)
+    )
+    (stroke
+      (width 0.45)
+      (type default)
+      (color 165 42 42 1)
+    )
+    (uuid "0a8489f1-f477-4541-b218-54f5f7a37590")
+  )
+  (wire
+    (pts
+      (xy 269.24 213.36) (xy 297.18 213.36)
+    )
+    (stroke
+      (width 0.45)
+      (type default)
+      (color 25 60 130 1)
+    )
+    (uuid "bcb8b932-68a2-4047-a845-231d5ae8283b")
+  )
+  (wire
+    (pts
+      (xy 269.24 218.44) (xy 297.18 218.44)
+    )
+    (stroke
+      (width 0.45)
+      (type default)
+      (color 165 42 42 1)
+    )
+    (uuid "85151095-0135-4dfd-9e63-987d330593a9")
+  )
+  (wire
+    (pts
+      (xy 269.24 220.98) (xy 297.18 220.98)
+    )
+    (stroke
+      (width 0.45)
+      (type default)
+      (color 25 60 130 1)
+    )
+    (uuid "1b50b90a-eb14-4a8c-9eef-d65375143831")
+  )
+  (wire
+    (pts
+      (xy 73.66 88.9) (xy 73.66 33.02)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 210 20 20 1)
+    )
+    (uuid "90d113e0-11cb-49e9-bba8-50d34d4d7cf7")
+  )
+  (wire
+    (pts
+      (xy 73.66 33.02) (xy 350.52 33.02)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 210 20 20 1)
+    )
+    (uuid "b6ffb6ce-5606-4439-a380-8cad18740b34")
+  )
+  (wire
+    (pts
+      (xy 350.52 33.02) (xy 350.52 50.8)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 210 20 20 1)
+    )
+    (uuid "0c4e5953-25c6-46da-a776-096c0886ecda")
+  )
+  (wire
+    (pts
+      (xy 350.52 50.8) (xy 269.24 50.8)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 210 20 20 1)
+    )
+    (uuid "7e4fac7f-e78f-4ad9-82da-6a8b73a7a994")
+  )
+  (wire
+    (pts
+      (xy 71.12 93.98) (xy 71.12 30.48)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "877a4484-7301-49c6-8ce8-172ca7c02127")
+  )
+  (wire
+    (pts
+      (xy 71.12 30.48) (xy 353.06 30.48)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "19613307-ad84-4f6b-9723-46a5acd092fd")
+  )
+  (wire
+    (pts
+      (xy 353.06 30.48) (xy 353.06 55.88)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "8b4e2dbd-e43c-451c-82b0-1e4fbc38788d")
+  )
+  (wire
+    (pts
+      (xy 353.06 55.88) (xy 269.24 55.88)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "a5ee9fb2-e2df-40c4-ac86-d23584c1bb10")
+  )
+  (wire
+    (pts
+      (xy 68.58 88.9) (xy 68.58 27.94)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 210 20 20 1)
+    )
+    (uuid "f51c1af6-fc70-4f03-8ae5-ab85720a7a37")
+  )
+  (wire
+    (pts
+      (xy 68.58 27.94) (xy 355.6 27.94)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 210 20 20 1)
+    )
+    (uuid "2c769d8a-1395-4cf6-84f7-2ce13c54a660")
+  )
+  (wire
+    (pts
+      (xy 355.6 27.94) (xy 355.6 96.52)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 210 20 20 1)
+    )
+    (uuid "e9d96680-c55c-4693-9a1f-33a5f572f986")
+  )
+  (wire
+    (pts
+      (xy 355.6 96.52) (xy 269.24 96.52)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 210 20 20 1)
+    )
+    (uuid "0419e0fc-9f04-4535-8dee-aaa9f70a22a3")
+  )
+  (wire
+    (pts
+      (xy 66.04 93.98) (xy 66.04 25.4)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "b00e00be-32fc-41e2-8539-834951816c44")
+  )
+  (wire
+    (pts
+      (xy 66.04 25.4) (xy 358.14 25.4)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "39db65b7-a9cc-4551-a620-5418d6b7b83f")
+  )
+  (wire
+    (pts
+      (xy 358.14 25.4) (xy 358.14 101.6)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "a6ebe5f3-019d-4ff6-bbf6-c242686c9258")
+  )
+  (wire
+    (pts
+      (xy 358.14 101.6) (xy 269.24 101.6)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "2699a1d0-427d-41bf-a605-bd326b437a31")
+  )
+  (wire
+    (pts
+      (xy 63.5 99.06) (xy 63.5 22.86)
+    )
+    (stroke
+      (width 0.45)
+      (type default)
+      (color 210 20 20 1)
+    )
+    (uuid "20f56c7f-914e-4470-8d98-20afa9867025")
+  )
+  (wire
+    (pts
+      (xy 63.5 22.86) (xy 360.68 22.86)
+    )
+    (stroke
+      (width 0.45)
+      (type default)
+      (color 210 20 20 1)
+    )
+    (uuid "fc969179-a486-41ce-804e-4dcbe7ad0590")
+  )
+  (wire
+    (pts
+      (xy 360.68 22.86) (xy 360.68 142.24)
+    )
+    (stroke
+      (width 0.45)
+      (type default)
+      (color 210 20 20 1)
+    )
+    (uuid "e0a7b3e5-ba79-443a-80fe-84e129e15e8a")
+  )
+  (wire
+    (pts
+      (xy 360.68 142.24) (xy 269.24 142.24)
+    )
+    (stroke
+      (width 0.45)
+      (type default)
+      (color 210 20 20 1)
+    )
+    (uuid "dd867641-413d-43f7-b82a-f5509617b562")
+  )
+  (wire
+    (pts
+      (xy 60.96 104.14) (xy 60.96 20.32)
+    )
+    (stroke
+      (width 0.45)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "07b33114-a626-4cca-8a7b-1e66d080dc44")
+  )
+  (wire
+    (pts
+      (xy 60.96 20.32) (xy 363.22 20.32)
+    )
+    (stroke
+      (width 0.45)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "8c0dceae-46de-4969-8964-57d858b86564")
+  )
+  (wire
+    (pts
+      (xy 363.22 20.32) (xy 363.22 147.32)
+    )
+    (stroke
+      (width 0.45)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "f8f43b1c-2c7a-4a87-b019-b99caa15347c")
+  )
+  (wire
+    (pts
+      (xy 363.22 147.32) (xy 269.24 147.32)
+    )
+    (stroke
+      (width 0.45)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "a2ff215c-45e9-4e6b-8803-7f4a8434a10e")
+  )
+  (wire
+    (pts
+      (xy 58.42 99.06) (xy 58.42 17.78)
+    )
+    (stroke
+      (width 0.45)
+      (type default)
+      (color 210 20 20 1)
+    )
+    (uuid "6e70e0b7-a66c-46b6-ac84-d5278265a945")
+  )
+  (wire
+    (pts
+      (xy 58.42 17.78) (xy 365.76 17.78)
+    )
+    (stroke
+      (width 0.45)
+      (type default)
+      (color 210 20 20 1)
+    )
+    (uuid "0e689413-0384-4812-9750-eef7c128e94a")
+  )
+  (wire
+    (pts
+      (xy 365.76 17.78) (xy 365.76 198.12)
+    )
+    (stroke
+      (width 0.45)
+      (type default)
+      (color 210 20 20 1)
+    )
+    (uuid "63053b2b-4d91-47b9-81ec-f14e051baf27")
+  )
+  (wire
+    (pts
+      (xy 365.76 198.12) (xy 269.24 198.12)
+    )
+    (stroke
+      (width 0.45)
+      (type default)
+      (color 210 20 20 1)
+    )
+    (uuid "e373ae1c-a08d-43f1-8dfe-5b4af435d7c9")
+  )
+  (wire
+    (pts
+      (xy 55.88 104.14) (xy 55.88 15.24)
+    )
+    (stroke
+      (width 0.45)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "e77440b6-2c03-4b61-8130-226d4ce18e0f")
+  )
+  (wire
+    (pts
+      (xy 55.88 15.24) (xy 368.3 15.24)
+    )
+    (stroke
+      (width 0.45)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "a3ea5be9-50b9-480d-96db-417845b12bb9")
+  )
+  (wire
+    (pts
+      (xy 368.3 15.24) (xy 368.3 203.2)
+    )
+    (stroke
+      (width 0.45)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "9dffcb2f-360b-4436-91ce-95b708724433")
+  )
+  (wire
+    (pts
+      (xy 368.3 203.2) (xy 269.24 203.2)
+    )
+    (stroke
+      (width 0.45)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "0bf081b2-fd10-4590-aa8a-bb6a12277e61")
+  )
+  (wire
+    (pts
+      (xy 48.26 88.9) (xy 68.58 88.9)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 210 20 20 1)
+    )
+    (uuid "49a78512-2223-4ebd-a21d-c3191a6ba3df")
+  )
+  (wire
+    (pts
+      (xy 68.58 88.9) (xy 73.66 88.9)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 210 20 20 1)
+    )
+    (uuid "1c33e8da-736a-4ac3-a1ee-65d4808519cb")
+  )
+  (junction
+    (at 68.58 88.9)
+    (diameter 0.9)
+    (color 210 20 20 1)
+    (uuid "9b55b3ef-c26e-41fc-9449-3264b894201d")
+  )
+  (wire
+    (pts
+      (xy 48.26 93.98) (xy 66.04 93.98)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "38341474-5ecb-4685-b898-06a367f08498")
+  )
+  (wire
+    (pts
+      (xy 66.04 93.98) (xy 71.12 93.98)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "2b4f0f3f-a854-4489-860c-0e1e15b1cdba")
+  )
+  (junction
+    (at 66.04 93.98)
+    (diameter 0.9)
+    (color 45 45 45 1)
+    (uuid "3fa3537a-8621-4716-9bc5-7792d7b95e9f")
+  )
+  (wire
+    (pts
+      (xy 48.26 99.06) (xy 58.42 99.06)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 210 20 20 1)
+    )
+    (uuid "802d7645-a4b4-473d-94ef-754c20a7ac10")
+  )
+  (wire
+    (pts
+      (xy 58.42 99.06) (xy 63.5 99.06)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 210 20 20 1)
+    )
+    (uuid "affc9e80-a98d-4513-ba13-46981f2b4a94")
+  )
+  (junction
+    (at 58.42 99.06)
+    (diameter 0.9)
+    (color 210 20 20 1)
+    (uuid "b8c11ed5-858c-45cf-a7d4-700a0832b1a0")
+  )
+  (wire
+    (pts
+      (xy 48.26 104.14) (xy 55.88 104.14)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "f2959f5c-40db-4614-85c5-05f39028c696")
+  )
+  (wire
+    (pts
+      (xy 55.88 104.14) (xy 60.96 104.14)
+    )
+    (stroke
+      (width 0.55)
+      (type default)
+      (color 45 45 45 1)
+    )
+    (uuid "157a568a-9b2c-42a5-8160-38a656852f3f")
+  )
+  (junction
+    (at 55.88 104.14)
+    (diameter 0.9)
+    (color 45 45 45 1)
+    (uuid "cc94908f-564e-4bc4-9910-d713beedd6ed")
+  )
+  (text "DÂY ĐỘNG LỰC 24V:\nNối thẳng từ cọc nguồn\ntổ ong tới từng thiết bị.\nChấm tròn = 2 dây bắt\nchung 1 cọc nguồn.\nCọc 1 (BTS2, BTS3 - 2 motor 895): 2.5mm²\nCọc 2 (BTS1 JGB37, TB6600): 1.5mm²\nCọc 3 (LM2596): 0.75mm²"
+    (exclude_from_sim no)
+    (at 13.97 40.64 0)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left)
+    )
+    (uuid "c3887ffa-67a8-4814-8324-48ad06e99cd6")
+  )
+  (text "ESP32 DEVKIT V1\nCẮM SẴN TRÊN ĐẾ\n\nJUMPER VÀNG\nGẠT SANG 3.3V\n=> chân V = 3.3V"
+    (exclude_from_sim no)
+    (at 129.54 157.48 0)
+    (effects
+      (font
+        (size 1.3 1.3)
+        (bold yes)
+      )
+      (justify left)
+    )
+    (uuid "38085d86-c186-4d27-828c-1adde7a032bf")
+  )
+  (text "DÂY DUPONT CÁI-CÁI (cắm thẳng từ hàng G-V-S của đế)"
+    (exclude_from_sim no)
+    (at 173.99 42.164 0)
+    (effects
+      (font
+        (size 1.2 1.2)
+        (bold yes)
+      )
+      (justify left)
+    )
+    (uuid "cf916dea-bbfd-4f89-927c-274d4009930f")
+  )
+  (text "CHÚ THÍCH MÀU DÂY & LỆNH SERIAL:\n- ĐỎ: +24V động lực      - ĐEN: GND\n- CAM: +5V từ LM2596     - TÍM: chân V của đế (3.3V)\n- XANH DƯƠNG: PWM / PUL / DIR  - XANH LÁ: R_EN / ENA\n- Lệnh Serial (115200): 1.30 (Phễu) | 2.30 (895 #1)\n  3.30 (895 #2) | 4.30 (Stepper 30 RPM) | 0 (Dừng)"
+    (exclude_from_sim no)
+    (at 13.97 139.7 0)
+    (effects
+      (font
+        (size 1.2 1.2)
+      )
+      (justify left)
+    )
+    (uuid "b0adcdaf-c3a5-41e9-ade8-547bcfe6241d")
+  )
+  (text "AN TOÀN KHI CẮM CÁP USB MÁY TÍNH & LẮP MẠCH:\n1. KHI CẮM CÁP USB VÀO MÁY TÍNH ĐỂ CHẠY TEST:\n    RÚT dây OUT+(5.0V) của LM2596 khỏi chân 5V(IN)!\n    (Chỉ nối dây GND chung từ đế về V- nguồn 24V).\n    Khi chạy độc lập (rút USB) mới cắm 5V LM2596.\n2. Siết chặt dây âm B- từ 3 BTS7960 & TB6600 về V-.\n3. Motor 2 & 3 quay ngược chiều: ở BTS3 (Motor 3)\n    đảo 2 dây đồng motor tại cọc M+ và M-.\n4. Jumper vàng trên đế: gạt sang 3.3V.\n5. DIP TB6600 (1/8 bước = 1600 xung, 1.5A):\n    SW1=ON SW2=OFF SW3=ON | SW4=ON SW5=ON SW6=OFF"
+    (exclude_from_sim no)
+    (at 13.97 180.34 0)
+    (effects
+      (font
+        (size 1.2 1.2)
+        (bold yes)
+      )
+      (justify left)
+    )
+    (uuid "191697aa-8ab4-4633-bb75-407da32a3249")
+  )
+  (sheet_instances
+    (path "/"
+      (page "1")
+    )
+  )
+)

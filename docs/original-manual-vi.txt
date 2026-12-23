@@ -1,0 +1,318 @@
+=====================================================================
+  MÁY BẮN BÓNG PICKLEBALL — BỘ ĐIỀU KHIỂN v3
+  Firmware ESP32 + App điều khiển & thu mẫu bắn (chạy offline 100%)
+=====================================================================
+
+MỤC LỤC
+  1. Trong gói có gì
+  2. Kiểm tra phần cứng TRƯỚC khi chạy (quan trọng)
+  3. Nạp firmware cho ESP32
+  4. Mở app và kết nối
+  5. Quy trình thu mẫu bắn
+  6. Tính năng an toàn
+  7. Lệnh gõ tay (Serial Monitor / ô lệnh trong app)
+  8. Ý nghĩa các cột trong file CSV
+  9. Xử lý sự cố
+ 10. Thay đổi so với bản cũ
+ 11. Kết quả kiểm tra
+
+
+---------------------------------------------------------------------
+1. TRONG GÓI CÓ GÌ
+---------------------------------------------------------------------
+  firmware/MayBanBong_ESP32/   Mã nguồn Arduino (mở file .ino)
+      MayBanBong_ESP32.ino     setup() + loop(), rất ngắn
+      config.h                 MỌI THÔNG SỐ CẦN CHỈNH nằm ở đây
+      machine.h                Dốc tăng/giảm tốc motor DC (logic thuần)
+      machine_hw.h             PWM 3 x BTS7960 + stepper TB6600 (FastAccelStepper)
+      protocol.h               Bộ đọc lệnh dùng chung cho USB/BLE/WiFi
+      links.h                  USB, Bluetooth BLE, Bluetooth SPP, WiFi + web
+      webapp.h                 App đã nén, ESP32 phát qua WiFi (tự tạo)
+  app/MayBanBong_App.html      App điều khiển + thu mẫu (1 file, offline)
+  app/CHAY_APP_Windows.bat     Mở app thành cửa sổ riêng (Chrome/Edge)
+  app/CHAY_APP_Linux.sh        Như trên cho Linux
+  tools/build_webapp.py        Chỉ cần khi bạn tự sửa app (cập nhật webapp.h)
+
+
+---------------------------------------------------------------------
+2. KIỂM TRA PHẦN CỨNG TRƯỚC KHI CHẠY
+---------------------------------------------------------------------
+  [!] 2.1 Công tắc DIP trên TB6600 KHÔNG khớp với code cũ
+      Code cũ ghi "SW1=ON, SW2=OFF, SW3=ON = vi bước 1/8 (1600 xung/vòng)".
+      Theo bảng in trên vỏ TB6600 loại phổ biến, ON-OFF-ON là 2/A
+      = 400 xung/vòng. Khi đó motor quay NHANH GẤP 4 LẦN số RPM gửi đi
+      và số vòng/vị trí hiển thị sai 4 lần.
+
+        Vi bước | Xung/vòng | S1  | S2  | S3
+        --------+-----------+-----+-----+-----
+          1     |    200    | ON  | ON  | OFF
+          2/A   |    400    | ON  | OFF | ON    <- cài đặt hiện tại
+          4     |    800    | ON  | OFF | OFF
+          8     |   1600    | OFF | ON  | OFF   <- muốn 1600 thì gạt thế này
+          16    |   3200    | OFF | OFF | ON
+
+      => Hãy đối chiếu với BẢNG IN TRÊN VỎ driver của bạn (có vài loại
+         TB6600 đánh số khác nhau), rồi đặt STEPS_PER_REV trong config.h
+         ĐÚNG bằng số xung/vòng đang gạt. Dòng 1.5 A (S4 ON, S5 ON,
+         S6 OFF) là đúng.
+
+  2.2 Bánh trên / bánh dưới
+      Theo app Android cũ: M2 = bánh trên, M3 = bánh dưới. App mới hiểu
+      Topspin = bánh trên nhanh hơn. Nếu máy bạn lắp ngược, chỉ cần đổi
+      2 dây tín hiệu GPIO25 <-> GPIO26 (và GPIO27 <-> GPIO13).
+
+  2.3 Chiều quay trục vít: nếu kéo M4 lên mà góc hạ xuống, đặt
+      M4_DIR_INVERT = true trong config.h.
+
+  2.4 Trục vít bị tụt khi dừng (do nhả trục cho motor mát): đặt
+      M4_HOLD_WHEN_STOP = true. Khi đó vị trí đếm xung luôn đúng.
+
+  2.5 An toàn cổng USB (giữ nguyên như bản cũ): khi cắm cáp USB máy
+      tính để chạy thử, RÚT dây OUT+ 5V của LM2596 khỏi chân 5V của đế,
+      chỉ giữ dây GND chung về V- nguồn 24V.
+
+
+---------------------------------------------------------------------
+3. NẠP FIRMWARE CHO ESP32
+---------------------------------------------------------------------
+  Bước 1. Arduino IDE > Boards Manager: cài "esp32 by Espressif".
+          Đã kiểm tra biên dịch với bản 3.3.12 (mới nhất) và 2.0.17.
+  Bước 2. Library Manager: cài "FastAccelStepper" (tác giả Jochen
+          Kiemes), đã kiểm tra với bản 0.34.0. Các thư viện WiFi,
+          WebServer, BLE, Preferences có sẵn trong gói esp32.
+  Bước 3. Mở firmware/MayBanBong_ESP32/MayBanBong_ESP32.ino
+  Bước 4. Tools > Board: "ESP32 Dev Module"
+          Tools > Partition Scheme: "Huge APP (3MB No OTA/1MB SPIFFS)"
+          (Firmware ~1,8 MB. Phân vùng mặc định chỉ 1,25 MB — bản cũ
+          1,71 MB cũng đã cần Huge APP.)
+          Nếu bắt buộc chọn board "DOIT ESP32 DEVKIT V1" (không có menu
+          Partition): đặt ENABLE_BLE 0 trong config.h, firmware còn
+          ~1,05 MB là vừa; vẫn điều khiển được qua USB và WiFi.
+  Bước 5. Chọn cổng COM > Upload. Mở Serial Monitor 115200, thấy dòng
+          "MAY BAN BONG ESP32 v3.0.0 - SAN SANG" là xong.
+
+  Sửa giao diện app? Sửa app/MayBanBong_App.html rồi chạy
+      python3 tools/build_webapp.py
+  để cập nhật webapp.h, sau đó nạp lại firmware.
+
+
+---------------------------------------------------------------------
+4. MỞ APP VÀ KẾT NỐI
+---------------------------------------------------------------------
+  Cách A — Máy tính (Windows/Mac/Linux): nháy đúp CHAY_APP_Windows.bat
+           (hoặc mở MayBanBong_App.html bằng Chrome/Edge). Chọn cách
+           nối ngay trên màn hình chào (hoặc nút "Nối máy" ở góc trên):
+             - Cáp USB: chọn cổng COM của ESP32 (115200).
+             - Bluetooth: chọn MayBanBong_PRO.
+             - WiFi: máy tính phải đang nối WiFi MayBanBong_PRO.
+               Nếu Chrome hỏi "truy cập thiết bị trong mạng cục bộ",
+               bấm Cho phép.
+             - Chơi thử: thử app khi chưa có máy (mẫu ghi là mô phỏng).
+
+  Cách B — Điện thoại (Android/iPhone, không cần cài gì):
+           1) Vào WiFi, nối mạng "MayBanBong_PRO" (không mật khẩu).
+           2) Tắt dữ liệu di động (nếu không, điện thoại có thể bỏ qua
+              mạng WiFi không có Internet).
+           3) Mở Chrome/Safari, gõ  192.168.4.1
+           App nằm sẵn trong ESP32 và tự kết nối.
+
+  App Android cũ (.apk): app này dùng Bluetooth SPP (Bluetooth cổ
+           điển), còn firmware dùng BLE nên app .apk KHÔNG nối được với
+           firmware cũ lẫn mới theo mặc định. Nếu vẫn muốn dùng .apk:
+           đặt ENABLE_BT_CLASSIC 1 trong config.h (tốn thêm RAM; đã biên
+           dịch được nhưng chưa thử trên phần cứng), ghép đôi
+           "MayBanBong_PRO" trong cài đặt Bluetooth của điện thoại rồi
+           mở .apk. Bảng trạng thái (lệnh ?) giữ đúng định dạng cũ nên
+           .apk đọc được.
+
+  Cách dùng bàn điều khiển:
+    - Quả bóng nhỏ ở góc trên đổi nét mặt theo trạng thái máy: ngủ
+      (chưa nối), cười (sẵn sàng), nhún nhảy (motor đang chạy), lo lắng
+      (mất tín hiệu). Dòng chữ bên cạnh nói rõ trạng thái.
+    - Thanh 4 bước "Đặt gốc > Chỉnh máy > Chụp mẫu > Ghi kết quả" tự
+      đánh dấu ✓ khi xong; bấm vào một bước để tới đúng chỗ cần thao tác.
+    - 4 thanh gạt, mỗi motor một màu: quả bóng vàng = giá trị ĐẶT, cột
+      màu = giá trị THỰC máy đang chạy (thấy rõ dốc tăng/giảm tốc).
+    - Kéo tương đối: chạm vào thanh không làm giá trị nhảy, phải kéo.
+    - Nút − / + chỉnh từng 1% (giữ để chạy nhanh), bấm vào con số để
+      gõ giá trị chính xác. Máy tính: chọn thanh rồi dùng phím mũi tên.
+    - M4 (góc bắn) như cần điều khiển: giữ kéo lên/xuống để chạy, thả
+      tay là dừng. Kéo xa chạy nhanh, gần 0 chạy chậm để chỉnh tinh.
+      Nút ▴ ▾ nhích từng nấc (mặc định 160 xung, đổi trong Cài đặt).
+    - Cài nhanh: Bóng thẳng 30/30, Topspin 45/25, Backspin 25/45,
+      Cấp bóng, Gỡ kẹt phễu, Dừng 2 bánh.
+    - "Khoá chênh lệch 2 bánh": kéo 1 bánh, bánh kia đi theo, giữ
+      nguyên độ xoáy.
+    - Phím Esc hoặc nút đỏ "Dừng hết" = DỪNG TẤT CẢ.
+    - Âm thanh vui nhộn (tự tạo trong trình duyệt, không cần file):
+        đô-mi-son-đố = đã nối máy      "tách" + leng keng = chụp mẫu
+        tích tích (cao dần) = kéo thanh   chuông 3 nốt = 2 bánh đạt tốc độ
+        "ding" = đã đặt gốc              "ta-da" = con lăn tới nơi
+        "boing" = dừng hết               "bụp bụp" trầm = lỗi / cảnh báo
+      Nút loa ở góc trên để tắt/bật nhanh; chỉnh Nhỏ/Vừa/To và "Nghe thử"
+      trong Cài đặt. iPhone: gạt nút im lặng bên hông thì sẽ không kêu.
+    - Máy tính đang nối máy sẽ được giữ màn hình sáng. Trên điện thoại
+      (mở qua 192.168.4.1) hãy đặt thời gian tắt màn hình dài, vì app bị
+      ẩn quá 4 giây thì máy tự dừng cho an toàn.
+
+
+---------------------------------------------------------------------
+5. QUY TRÌNH THU MẪU BẮN
+---------------------------------------------------------------------
+  Giai đoạn 1 — Đặt gốc: kéo M4 đưa con lăn về vị trí chuẩn, thả tay,
+                bấm "Đặt gốc tại đây". (Gốc được nhớ vào flash, mất
+                điện vẫn còn; vẫn nên đặt lại mỗi buổi đo.)
+  Giai đoạn 2 — Chọn góc: kéo M4, dùng ▴ ▾, hoặc "Đi tới…" nhập số
+                vòng tính từ gốc. "Về gốc" để quay lại 0.
+  Giai đoạn 3 — Chỉnh tốc độ 2 bánh và phễu, chờ cột màu chạm quả
+                bóng vàng (bánh đã đạt tốc độ).
+  Giai đoạn 4 — Bấm "Chụp mẫu". Nút chỉ mở khi con lăn đã dừng hẳn
+                (theo số liệu thật từ ESP32). App xin ESP32 một gói số
+                liệu mới; không nhận được thì báo lỗi và KHÔNG lưu.
+  Giai đoạn 5 — Đo bóng rơi, bấm "Ghi khoảng cách" trên thông báo (hoặc
+                bước 4) rồi nhập "Bóng rơi xa (m)" và ghi chú.
+  Giai đoạn 6 — "Xuất dữ liệu" > Tải CSV (Python/MATLAB/Excel quốc tế)
+                hoặc CSV cho Excel tiếng Việt. Nên "Sao lưu JSON" cuối
+                buổi; mẫu được lưu trong trình duyệt của máy đang dùng.
+  "Dùng lại cấu hình" trên 1 mẫu: chạy lại 2 bánh + góc của mẫu đó
+                (bấm 2 lần để chắc chắn; phễu không tự bật).
+
+
+---------------------------------------------------------------------
+6. TÍNH NĂNG AN TOÀN
+---------------------------------------------------------------------
+  - Tự dừng tất cả motor nếu app đang điều khiển bị mất kết nối:
+    Bluetooth rớt, WiFi/USB im lặng quá 4 giây (đóng app, hết pin...).
+    Người dùng Serial Monitor không bị ảnh hưởng. Tắt bằng
+    STOP_ON_APP_LOST = false.
+  - Dừng luôn có dốc giảm tốc (chống dội áp ngược), stepper giảm tốc
+    trước khi dừng / đổi chiều nên không mất bước.
+  - Không cho đặt gốc khi M4 còn quay. Không cho chụp mẫu khi con lăn
+    còn chạy.
+  - Lệnh sai (VD 2.abc) bị từ chối, không còn âm thầm đặt motor về 0.
+  - Khi mới kết nối, app lấy giá trị từ máy chứ không tự đẩy giá trị cũ
+    xuống, nên kết nối không làm máy tự chạy.
+
+
+---------------------------------------------------------------------
+7. LỆNH GÕ TAY (Serial Monitor 115200 hoặc ô lệnh trong app)
+---------------------------------------------------------------------
+  Gõ nhiều lệnh một dòng, cách nhau bằng dấu cách, dấu phẩy hoặc ;
+
+    Lệnh            | Ý nghĩa                              | Ví dụ
+    ----------------+--------------------------------------+------------
+    1.<%>           | Phễu M1, -100..100 (âm = gỡ kẹt)     | 1.30  1.-25
+    2.<%>  3.<%>    | Bánh trên M2 / bánh dưới M3, 0..100  | 2.45 3.25
+    4.<rpm>         | M4 chạy tay -300..300, 4.0 = dừng    | 4.60  4.-60
+    4.set0          | Đặt gốc 0 (khi M4 đứng yên)          |
+    4.home          | Tự chạy về gốc                       |
+    4.goto <xung>   | Tự chạy tới vị trí tuyệt đối         | 4.goto 2400
+    4.move <xung>   | Nhích tương đối                      | 4.move -160
+    0 | s | stop    | DỪNG TẤT CẢ                          |
+    ? | status      | Bảng trạng thái                      |
+    h | help        | Trợ giúp                             |
+    json, snap <n>  | Gói số liệu JSON (dùng cho app)      |
+    ping <n>, info, tele <ms>  | Lệnh của app (đo trễ, thông tin, gửi định kỳ)
+
+
+---------------------------------------------------------------------
+8. CÁC CỘT TRONG FILE CSV
+---------------------------------------------------------------------
+    Cột                     | Ý nghĩa
+    ------------------------+-------------------------------------------
+    STT                     | Số thứ tự mẫu (tăng dần theo thời gian)
+    Thoi_gian_ISO/Ngay/Gio  | Thời điểm chụp
+    Ten_mau                 | Tên (tự lấy tên cài nhanh nếu có)
+    Kenh                    | USB / Bluetooth / WiFi / Mô phỏng
+    Nguon_du_lieu           | ESP32 (số liệu thật) hoặc MO_PHONG
+    Uptime_ms               | Thời gian chạy của ESP32 lúc chụp
+    Mx_Muc_tieu_pct         | % đặt cho motor x
+    Mx_Thuc_te_pct          | % thực đang xuất (sau dốc tăng tốc)
+    Mx_Duty                 | PWM 0..255 đang xuất ra BTS7960
+    M1_Chieu                | 1 thuận, -1 ngược, 0 dừng
+    Chenh_lech_M2_M3_pct    | Độ xoáy: dương = topspin, âm = backspin
+    M4_Vi_tri_xung          | Vị trí con lăn tính từ gốc (xung)
+    M4_So_vong              | = xung / xung mỗi vòng
+    M4_Hanh_trinh_mm        | = số vòng x bước vít (Cài đặt, mặc định 8)
+    M4_Xung_moi_vong        | STEPS_PER_REV của firmware lúc chụp
+    M4_Da_dat_goc           | 1 nếu đã đặt gốc
+    On_dinh                 | 1 nếu 3 motor DC đã đạt đúng tốc độ đặt
+    Khoang_cach_m, Ghi_chu  | Kết quả đo bạn nhập
+
+
+---------------------------------------------------------------------
+9. XỬ LÝ SỰ CỐ
+---------------------------------------------------------------------
+    Hiện tượng                        | Cách xử lý
+    ----------------------------------+---------------------------------
+    "Sketch too big" khi nạp          | Chọn Huge APP (mục 3, bước 4)
+    Lỗi không tìm thấy                | Cài thư viện FastAccelStepper
+      FastAccelStepper.h              |
+    App báo "ESP32 chưa trả lời"      | Chưa nạp firmware v3, chọn sai
+                                      | cổng COM, hoặc Serial Monitor
+                                      | đang chiếm cổng (đóng nó lại)
+    Không thấy nút USB/Bluetooth      | Mở app bằng Chrome/Edge từ FILE
+      (bị mờ)                         | trên máy tính. Khi mở qua
+                                      | 192.168.4.1 chỉ dùng được WiFi
+    Điện thoại không vào 192.168.4.1  | Tắt dữ liệu di động, chọn "Giữ
+                                      | kết nối" khi máy báo WiFi không
+                                      | có Internet
+    Motor M4 quay quá nhanh/ sai vòng | Kiểm tra DIP TB6600 (mục 2.1)
+    Kéo M4 lên mà góc hạ              | M4_DIR_INVERT = true
+    Motor tự dừng khi chuyển app      | Tính năng an toàn (mục 6): giữ
+                                      | app mở khi máy đang chạy
+    Excel hiện chữ lỗi / 1 cột        | Dùng "CSV cho Excel tiếng Việt"
+
+
+---------------------------------------------------------------------
+10. THAY ĐỔI SO VỚI BẢN CŨ
+---------------------------------------------------------------------
+  Lỗi đã sửa
+  - App cũ ở chế độ WiFi/USB/Bluetooth lưu DỮ LIỆU GIẢ (mô phỏng) vào
+    CSV mà không báo: WiFi do ESP32 thiếu header CORS nên app mở từ
+    file không đọc được phản hồi; USB/BLE thì hết 400 ms là tự tạo số
+    liệu giả. Nay: thiếu số liệu thật thì báo lỗi, không lưu.
+  - Nút "Test kết nối" cũ luôn báo "ĐÃ KẾT NỐI TỐT" sau 120 ms dù máy
+    không trả lời. Nay đo độ trễ thật bằng ping.
+  - Xung stepper cũ bật/tắt chân bằng tay trong loop(), bị giật khi
+    WiFi/BLE bận và dừng hẳn 0,5 s mỗi lần BLE ngắt (delay(500)).
+    Nay dùng FastAccelStepper: xung do phần cứng tạo, có gia tốc.
+  - Lệnh BLE cũ được xử lý ngay trong luồng Bluetooth, tranh chấp dữ
+    liệu với loop() (có thể treo/khởi động lại). Nay xếp hàng và xử lý
+    trong loop().
+  - BLE cũ cắt gói 60 byte, MTU mặc định chỉ 20 byte nên mất chữ.
+    Nay cắt theo MTU thật.
+  - Gói quảng bá BLE cũ vượt giới hạn 31 byte nên mã dịch vụ (UUID) bị
+    thư viện âm thầm bỏ đi. Nay UUID ở gói chính, tên ở gói phản hồi.
+  - App cũ khoá Chụp theo vị trí thanh gạt, không theo motor thật; nay
+    theo trạng thái ESP32 báo về (con lăn còn giảm tốc là chưa cho chụp).
+  - App cũ báo "Đã xét mốc 0" ngay cả khi ESP32 từ chối. Nay hiển thị
+    đúng vị trí ESP32 báo.
+  - Kéo thanh gạt gửi hàng trăm lệnh/giây làm nghẽn WiFi/BLE. Nay gộp
+    lệnh và giới hạn tần suất; Bluetooth gửi tối đa 20 byte/gói.
+  - CSV cũ không có BOM nên Excel lỗi chữ tiếng Việt. Dữ liệu cũ mất
+    khi tải lại trang; nay lưu trong trình duyệt + sao lưu JSON.
+
+  Tính năng mới
+  - Mở app trên điện thoại chỉ cần vào 192.168.4.1 (app nằm trong ESP32).
+  - Thanh gạt hiển thị đặt/thực, kéo tương đối, nút ± và gõ số.
+  - M4: về gốc, đi tới vị trí, nhích từng nấc, nhớ vị trí khi mất điện.
+  - Cài nhanh Topspin/Backspin, khoá chênh lệch 2 bánh.
+  - Mẫu bắn có tên, khoảng cách rơi, ghi chú, dùng lại cấu hình.
+  - Tự dừng khi mất kết nối app. Giao diện sáng cho ngoài sân.
+
+
+---------------------------------------------------------------------
+11. KẾT QUẢ KIỂM TRA
+---------------------------------------------------------------------
+  - Biên dịch firmware: esp32 core 3.3.12 và 2.0.17, các cấu hình
+    mặc định / bật SPP / tắt BLE: không lỗi. (Khi bật SPP, core 3.3
+    cảnh báo BluetoothSerial sẽ bị bỏ ở core 4.0 — không ảnh hưởng.)
+  - 54 phép thử logic firmware (dốc tốc, giới hạn, cú pháp, gốc, đi
+    tới, an toàn mất kết nối, định dạng cho app .apk): đạt hết.
+  - 63 phép thử app trên Chromium thật nối với ESP32 ảo chạy đúng code
+    firmware, qua cả 4 đường USB, Bluetooth, WiFi (mở từ file và mở
+    từ ESP32), mô phỏng: đạt hết.
+  - CHƯA thử trên phần cứng thật (motor, driver, sóng BLE/WiFi). Lần
+    đầu chạy máy: để 2 bánh ở mức thấp, tay sẵn sàng bấm Dừng.
+=====================================================================

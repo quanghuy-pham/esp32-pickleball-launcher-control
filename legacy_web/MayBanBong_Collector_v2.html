@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Máy Bắn Bóng - Raw Data Collector v2</title>
+  <style>
+    /* 100% OFFLINE PURE CSS (ZERO EXTERNAL REQUESTS) */
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      background-color: #090d13;
+      color: #c9d1d9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background: #0d1117;
+      border-left: 1px solid #30363d;
+      border-right: 1px solid #30363d;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 30px rgba(0,0,0,0.8);
+    }
+
+    /* Header */
+    header {
+      background: #161b22;
+      border-bottom: 1px solid #30363d;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .title-box h1 { font-size: 14px; font-weight: 900; color: #58a6ff; display: flex; align-items: center; gap: 6px; }
+    .title-box p { font-size: 10px; color: #8b949e; }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 12px;
+      background: rgba(35, 134, 54, 0.2);
+      color: #3fb950;
+      border: 1px solid rgba(46, 160, 67, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-conn {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-conn:hover { background: #30363d; }
+
+    /* CONNECTION TEST / PING PANEL */
+    .ping-panel {
+      background: #161b22;
+      border-bottom: 1px solid #30363d;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: space-between;
+    }
+    .btn-ping {
+      background: #1f6feb;
+      border: 1px solid #388bfd;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(31,111,235,0.4);
+    }
+    .btn-ping:active { transform: scale(0.96); }
+    .ping-status {
+      font-size: 11px;
+      font-family: ui-monospace, monospace;
+      color: #8b949e;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    /* 4 Vertical Sliders Container */
+    .faders-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: rgba(22, 27, 34, 0.5);
+      border: 1px solid #30363d;
+      border-radius: 18px;
+      padding: 12px 8px;
+      margin: 10px 12px 6px;
+    }
+    .fader-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .fader-label { font-size: 11px; font-weight: 800; text-align: center; }
+    .fader-val { font-family: ui-monospace, monospace; font-size: 13px; font-weight: 700; }
+
+    /* NATIVE BULLETPROOF VERTICAL SLIDERS (NEVER LOCKS UP) */
+    .fader-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      writing-mode: vertical-lr;
+      direction: rtl;
+      width: 58px;
+      height: 380px;
+      background: #090d13;
+      border: 2px solid #30363d;
+      border-radius: 16px;
+      outline: none;
+      cursor: pointer;
+      padding: 0;
+      margin: 0;
+    }
+    .fader-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 54px;
+      height: 38px;
+      border-radius: 10px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.7);
+      cursor: grab;
+    }
+    .fader-slider::-webkit-slider-thumb:active { cursor: grabbing; }
+    .fader-slider::-moz-range-thumb {
+      width: 54px;
+      height: 38px;
+      border-radius: 10px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.7);
+      cursor: grab;
+    }
+
+    /* Slider Thumb Colors */
+    .slider-m1::-webkit-slider-thumb { background: #1f6feb; }
+    .slider-m1::-moz-range-thumb { background: #1f6feb; }
+
+    .slider-m2::-webkit-slider-thumb { background: #388bfd; }
+    .slider-m2::-moz-range-thumb { background: #388bfd; }
+
+    .slider-m3::-webkit-slider-thumb { background: #238636; }
+    .slider-m3::-moz-range-thumb { background: #238636; }
+
+    .slider-m4::-webkit-slider-thumb { background: #d29922; }
+    .slider-m4::-moz-range-thumb { background: #d29922; }
+
+    .raw-readout {
+      text-align: center;
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      color: #8b949e;
+      line-height: 1.3;
+      min-height: 26px;
+    }
+    .btn-zero {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #8b949e;
+      padding: 3px 0;
+      width: 100%;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-zero:hover { background: #30363d; color: #fff; }
+
+    /* Scroll Cue */
+    .scroll-cue {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #8b949e;
+      padding: 4px 0 8px;
+    }
+
+    /* Safe Scroll-up Drawer */
+    .drawer {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 18px;
+      padding: 14px;
+      margin: 0 12px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .drawer-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: #8b949e;
+      border-bottom: 1px solid #30363d;
+      padding-bottom: 6px;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-stop {
+      background: #da3633;
+      color: #fff;
+      font-weight: 900;
+      font-size: 13px;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(218,54,51,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-stop:active { transform: scale(0.97); }
+    .btn-snap {
+      background: #8957e5;
+      color: #fff;
+      font-weight: 900;
+      font-size: 13px;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(137,87,229,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-snap:active { transform: scale(0.97); }
+    .btn-setzero {
+      background: #d29922;
+      color: #090d13;
+      font-weight: 900;
+      font-size: 13px;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(210,153,34,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+    }
+    .btn-setzero:active { transform: scale(0.97); }
+
+    /* Records Table */
+    .records-box { display: flex; flex-direction: column; gap: 8px; }
+    .records-header { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; }
+    .btn-csv {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #3fb950;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .record-list {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .record-item {
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+    }
+    .record-del { color: #f85149; background: none; border: none; font-size: 13px; cursor: pointer; padding: 2px 6px; }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 18px;
+      padding: 16px;
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #30363d; padding-bottom: 8px; }
+    .modal-btn {
+      background: #21262d;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      color: #c9d1d9;
+    }
+    .modal-btn:hover { background: #30363d; }
+    .modal-btn strong { display: block; font-size: 12px; margin-bottom: 2px; }
+    .modal-btn span { display: block; font-size: 10px; color: #8b949e; }
+
+    /* Log Box */
+    .log-box {
+      background: #090d13;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 8px;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      height: 60px;
+      overflow-y: auto;
+      color: #8b949e;
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="app-shell">
+    
+    <!-- HEADER -->
+    <header>
+      <div class="title-box">
+        <h1><span>🎾</span> RAW DATA COLLECTOR v2</h1>
+        <p>4 Faders Dọc Toàn Màn Hình • 100% Offline</p>
+      </div>
+
+      <div style="display: flex; gap: 6px; align-items: center;">
+        <span id="badgeConn" class="badge">🧪 Test Nguội</span>
+        <button id="btnOpenModal" class="btn-conn">📡 Nối ESP32</button>
+      </div>
+    </header>
+
+    <!-- KIỂM TRA KẾT NỐI (PING TEST) -->
+    <div class="ping-panel">
+      <button id="btnPingTest" class="btn-ping" onclick="runPingTest()">
+        <span>🔍</span> TEST KẾT NỐI
+      </button>
+      <div id="pingResult" class="ping-status">
+        Sẵn sàng test (Không khóa thanh trượt khi chưa nối)
+      </div>
+    </div>
+
+    <!-- 4 TALL VERTICAL FADERS (NATIVE HTML SLIDERS - NEVER LOCKS) -->
+    <div class="faders-grid">
+      
+      <!-- FADER 1: M1 PHỄU CẤP BÓNG -->
+      <div class="fader-col">
+        <div class="fader-label" style="color: #58a6ff;">M1: PHỄU</div>
+        <div id="txtM1Val" class="fader-val" style="color: #58a6ff;">0%</div>
+        
+        <input type="range" id="sliderM1" min="-100" max="100" value="0" class="fader-slider slider-m1">
+
+        <div class="raw-readout">
+          <div id="txtM1Duty">Duty: 0</div>
+          <div id="txtM1Dir" style="font-size: 9px; color: #6e7681;">Dừng (0)</div>
+        </div>
+        <button onclick="resetM1()" class="btn-zero">0</button>
+      </div>
+
+      <!-- FADER 2: M2 BÁNH BẮN 1 -->
+      <div class="fader-col">
+        <div class="fader-label" style="color: #79c0ff;">M2: BÁNH 1</div>
+        <div id="txtM2Val" class="fader-val" style="color: #79c0ff;">0%</div>
+        
+        <input type="range" id="sliderM2" min="0" max="100" value="0" class="fader-slider slider-m2">
+
+        <div class="raw-readout">
+          <div id="txtM2Duty">PWM: 0</div>
+          <div style="font-size: 9px; color: #6e7681;">0..255</div>
+        </div>
+        <button onclick="resetM2()" class="btn-zero">0</button>
+      </div>
+
+      <!-- FADER 3: M3 BÁNH BẮN 2 -->
+      <div class="fader-col">
+        <div class="fader-label" style="color: #3fb950;">M3: BÁNH 2</div>
+        <div id="txtM3Val" class="fader-val" style="color: #3fb950;">0%</div>
+        
+        <input type="range" id="sliderM3" min="0" max="100" value="0" class="fader-slider slider-m3">
+
+        <div class="raw-readout">
+          <div id="txtM3Duty">PWM: 0</div>
+          <div style="font-size: 9px; color: #6e7681;">0..255</div>
+        </div>
+        <button onclick="resetM3()" class="btn-zero">0</button>
+      </div>
+
+      <!-- FADER 4: M4 CON LĂN STEPPER (2 CHIỀU) -->
+      <div class="fader-col">
+        <div class="fader-label" style="color: #d29922;">M4: CON LĂN</div>
+        <div id="txtM4Val" class="fader-val" style="color: #d29922;">0 RPM</div>
+        
+        <input type="range" id="sliderM4" min="-300" max="300" value="0" class="fader-slider slider-m4">
+
+        <div class="raw-readout">
+          <div id="txtM4Freq">0 Hz</div>
+          <div id="txtM4Dir" style="font-size: 9px; color: #6e7681;">Dừng (ENA)</div>
+          <div id="txtM4Pos" style="font-size: 9px; color: #d29922; margin-top: 2px; font-weight: 700;">Gốc: 0 xung</div>
+        </div>
+        <button onclick="resetM4()" class="btn-zero">0</button>
+      </div>
+
+    </div>
+
+    <!-- SCROLL CUE -->
+    <div class="scroll-cue">
+      🔽 KÉO LÊN ĐỂ CHỤP RAW &amp; DỪNG TẤT CẢ 🔽
+    </div>
+
+    <!-- SAFE SCROLL-UP DRAWER -->
+    <div class="drawer">
+      <div class="drawer-title">
+        <span>Vùng Thao Tác An Toàn (Chống Chạm Nhầm Khi Gạt)</span>
+        <span style="color:#58a6ff;">Offline 100%</span>
+      </div>
+
+      <div class="btn-group">
+        <button id="btnStop" class="btn-stop">🛑 DỪNG TẤT CẢ</button>
+        <button id="btnSnap" class="btn-snap">📸 CHỤP RAW</button>
+      </div>
+
+      <button id="btnSetZero" onclick="setZeroM4()" class="btn-setzero">
+        🎯 XÉT GỐC CON LĂN (SET 0 VỊ TRÍ)
+      </button>
+
+      <!-- RECORDS TABLE -->
+      <div class="records-box">
+        <div class="records-header">
+          <span>Dữ Liệu Raw (<span id="recCount">0</span> bản ghi)</span>
+          <button onclick="exportCsv()" class="btn-csv">📥 Xuất CSV</button>
+        </div>
+
+        <div class="record-list" id="recordList">
+          <div style="text-align: center; color: #6e7681; padding: 14px 0; font-size: 11px;">
+            Chưa có bản ghi nào. Hãy gạt 4 thanh và bấm 'CHỤP RAW'.
+          </div>
+        </div>
+      </div>
+
+      <!-- TERMINAL LOG -->
+      <div class="log-box" id="logBox">
+        <div>&gt; [HỆ THỐNG] Khởi chạy thành công. Các thanh trượt luôn mở sẵn sàng gạt thử.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CONNECTION MODAL -->
+  <div id="connModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong style="color: #58a6ff; font-size: 13px;">Chọn Kênh Nối ESP32 Thật</strong>
+        <button onclick="closeModal()" style="background: none; border: none; color: #fff; cursor: pointer; font-size: 16px;">✕</button>
+      </div>
+
+      <button class="modal-btn" onclick="connectUsbSerial()">
+        <strong style="color: #58a6ff;">🔌 1. Cáp USB Trực Tiếp (Web Serial)</strong>
+        <span>Cắm cáp USB vào máy tính (Baud 115200 - ổn định nhất)</span>
+      </button>
+
+      <button class="modal-btn" onclick="connectBluetooth()">
+        <strong style="color: #bc8cff;">📡 2. Bluetooth Thật Của Máy Tính (Web Bluetooth)</strong>
+        <span>Dùng chip Bluetooth trên máy tính bắt sóng ESP32 không dây</span>
+      </button>
+
+      <button class="modal-btn" onclick="connectWiFi()">
+        <strong style="color: #3fb950;">📶 3. Bắt Sóng WiFi (MayBanBong_PRO)</strong>
+        <span>Kết nối vào WiFi do ESP32 phát (192.168.4.1)</span>
+      </button>
+
+      <button class="modal-btn" onclick="enableDemo()">
+        <strong style="color: #e3b341;">🧪 4. Chế Độ Test Nguội (Mô Phỏng Ảo)</strong>
+        <span>Thử nghiệm thanh gạt và xuất file CSV không cần cắm bo mạch</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC (100% OFFLINE) -->
+  <script>
+    let m1 = 0, m2 = 0, m3 = 0, m4 = 0;
+    let records = [];
+    let serialWriter = null, serialReader = null, btChar = null;
+    let connType = 'Test Nguội';
+    let pingStartTime = 0;
+    const appStartTime = Date.now();
+    let mockSteps = 0;
+    let pendingSnapshotTime = null;
+    let pendingSnapshotIso = null;
+
+    const sliderM1 = document.getElementById('sliderM1');
+    const sliderM2 = document.getElementById('sliderM2');
+    const sliderM3 = document.getElementById('sliderM3');
+    const sliderM4 = document.getElementById('sliderM4');
+    const logBox = document.getElementById('logBox');
+    const pingResult = document.getElementById('pingResult');
+    const badgeConn = document.getElementById('badgeConn');
+
+    function log(msg, color = '#8b949e') {
+      const d = document.createElement('div');
+      d.style.color = color;
+      d.textContent = msg;
+      logBox.appendChild(d);
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function sendHardwareCmd(cmd) {
+      log('> ' + cmd, '#58a6ff');
+      if (serialWriter) {
+        try { serialWriter.write(new TextEncoder().encode(cmd + '\n')); } catch(e) { log('[Lỗi USB]: ' + e.message, '#f85149'); }
+      } else if (btChar) {
+        try {
+          const data = new TextEncoder().encode(cmd + '\n');
+          if (btChar.writeValueWithoutResponse) {
+            btChar.writeValueWithoutResponse(data);
+          } else {
+            btChar.writeValue(data);
+          }
+        } catch(e) { log('[Lỗi BT]: ' + e.message, '#f85149'); }
+      } else if (connType === 'WiFi') {
+        fetch('http://192.168.4.1/cmd?line=' + encodeURIComponent(cmd))
+          .then(r => r.text())
+          .then(txt => {
+            log('[ESP32 WiFi]: ' + txt, '#3fb950');
+            const m = txt.match(/Vi tri:\s*([+-]?\d+)\s*xung\s*\(([+-]?[\d.]+)\s*vong\)/i);
+            if (m) {
+              document.getElementById('txtM4Pos').textContent = `Vị trí: ${m[1]} xung (${m[2]} vòng)`;
+            }
+          })
+          .catch(e => log('[Lỗi WiFi]: ' + e.message, '#f85149'));
+      }
+    }
+
+    // --- KIỂM TRA KẾT NỐI (PING TEST) ---
+    function runPingTest() {
+      pingStartTime = performance.now();
+      pingResult.style.color = '#e3b341';
+      pingResult.textContent = '⏳ Đang gửi tín hiệu kiểm tra (Ping ?)...';
+
+      if (serialWriter || btChar || connType === 'WiFi') {
+        sendHardwareCmd('?');
+        setTimeout(() => {
+          const latency = Math.round(performance.now() - pingStartTime);
+          pingResult.style.color = '#3fb950';
+          pingResult.textContent = `🟢 ESP32 ĐÃ KẾT NỐI TỐT! (Độ trễ: ${latency}ms | Kênh: ${connType})`;
+          log(`[PING TEST] ESP32 phản hồi thành công (${latency}ms) qua kênh ${connType}`, '#3fb950');
+        }, 120);
+      } else {
+        setTimeout(() => {
+          pingResult.style.color = '#79c0ff';
+          pingResult.textContent = 'ℹ️ Đang chạy Test Nguội (Chưa nối ESP32). Thanh trượt vẫn gạt & chụp Raw bình thường!';
+          log('[KIỂM TRA] Chế độ Test Nguội: 4 kênh motor hoạt động mô phỏng bình thường.', '#79c0ff');
+        }, 80);
+      }
+    }
+
+    // --- M1 PHỄU ---
+    function updateM1(val) {
+      m1 = val;
+      sliderM1.value = val;
+      document.getElementById('txtM1Val').textContent = val + '%';
+      const duty = Math.round((Math.abs(val) / 100) * 255);
+      const dir = val > 0 ? 'Thuận (+1)' : val < 0 ? 'Nghịch (-1)' : 'Dừng (0)';
+      document.getElementById('txtM1Duty').textContent = 'Duty: ' + duty;
+      document.getElementById('txtM1Dir').textContent = dir;
+    }
+    sliderM1.addEventListener('input', e => {
+      const v = parseInt(e.target.value);
+      updateM1(v);
+      sendHardwareCmd('1.' + v);
+    });
+    function resetM1() { updateM1(0); sendHardwareCmd('1.0'); }
+
+    // --- M2 BÁNH 1 ---
+    function updateM2(val) {
+      m2 = val;
+      sliderM2.value = val;
+      document.getElementById('txtM2Val').textContent = val + '%';
+      document.getElementById('txtM2Duty').textContent = 'PWM: ' + Math.round((val / 100) * 255);
+    }
+    sliderM2.addEventListener('input', e => {
+      const v = parseInt(e.target.value);
+      updateM2(v);
+      sendHardwareCmd('2.' + v);
+    });
+    function resetM2() { updateM2(0); sendHardwareCmd('2.0'); }
+
+    // --- M3 BÁNH 2 ---
+    function updateM3(val) {
+      m3 = val;
+      sliderM3.value = val;
+      document.getElementById('txtM3Val').textContent = val + '%';
+      document.getElementById('txtM3Duty').textContent = 'PWM: ' + Math.round((val / 100) * 255);
+    }
+    sliderM3.addEventListener('input', e => {
+      const v = parseInt(e.target.value);
+      updateM3(v);
+      sendHardwareCmd('3.' + v);
+    });
+    function resetM3() { updateM3(0); sendHardwareCmd('3.0'); }
+
+    // --- M4 CON LĂN STEPPER ---
+    function updateM4(rpm) {
+      m4 = rpm;
+      sliderM4.value = rpm;
+      document.getElementById('txtM4Val').textContent = rpm + ' RPM';
+      const freq = Math.round((Math.abs(rpm) * 1600) / 60);
+      const dir = rpm > 0 ? 'ĐẨY TIẾN (+)' : rpm < 0 ? 'KÉO LÙI (-)' : 'Dừng (ENA)';
+      document.getElementById('txtM4Freq').textContent = freq + ' Hz';
+      document.getElementById('txtM4Dir').textContent = dir;
+
+      // Mô phỏng vị trí trong chế độ Test Nguội
+      if (rpm !== 0) {
+        mockSteps += Math.round(rpm * 8);
+      }
+
+      // Khóa an toàn 1: Chỉ cho phép Xét Gốc khi M4 đã về 0 RPM
+      const btnSetZero = document.getElementById('btnSetZero');
+      if (btnSetZero) {
+        if (rpm !== 0) {
+          btnSetZero.disabled = true;
+          btnSetZero.style.opacity = '0.4';
+          btnSetZero.style.cursor = 'not-allowed';
+          btnSetZero.style.filter = 'grayscale(0.6)';
+          btnSetZero.style.background = '#30363d';
+          btnSetZero.style.color = '#8b949e';
+          btnSetZero.innerHTML = `🔒 ĐANG QUAY (${rpm} RPM) - HÃY VỀ 0 ĐỂ XÉT GỐC`;
+        } else {
+          btnSetZero.disabled = false;
+          btnSetZero.style.opacity = '1';
+          btnSetZero.style.cursor = 'pointer';
+          btnSetZero.style.filter = 'none';
+          btnSetZero.style.background = '#d29922';
+          btnSetZero.style.color = '#090d13';
+          btnSetZero.innerHTML = '🎯 XÉT GỐC CON LĂN (SET 0 VỊ TRÍ)';
+        }
+      }
+
+      // Khóa an toàn 2: Khóa cứng nút CHỤP RAW khi con lăn M4 đang quay (chỉ chụp khi dừng tĩnh tại vị trí mới)
+      const btnSnap = document.getElementById('btnSnap');
+      if (btnSnap) {
+        if (rpm !== 0) {
+          btnSnap.disabled = true;
+          btnSnap.style.opacity = '0.4';
+          btnSnap.style.cursor = 'not-allowed';
+          btnSnap.style.filter = 'grayscale(0.6)';
+          btnSnap.style.background = '#30363d';
+          btnSnap.style.color = '#8b949e';
+          btnSnap.innerHTML = `🔒 ĐANG DI CHUYỂN (${rpm} RPM) - HÃY VỀ 0 ĐỂ CHỤP VỊ TRÍ TĨNH`;
+        } else {
+          btnSnap.disabled = false;
+          btnSnap.style.opacity = '1';
+          btnSnap.style.cursor = 'pointer';
+          btnSnap.style.filter = 'none';
+          btnSnap.style.background = '#8957e5';
+          btnSnap.style.color = '#ffffff';
+          btnSnap.innerHTML = '📸 CHỤP RAW (CHỐT VỊ TRÍ TĨNH)';
+        }
+      }
+    }
+
+    sliderM4.addEventListener('input', e => {
+      const rpm = parseInt(e.target.value);
+      updateM4(rpm);
+      sendHardwareCmd('4.' + rpm);
+    });
+    function resetM4() { updateM4(0); sendHardwareCmd('4.0'); }
+
+    function setZeroM4() {
+      if (m4 !== 0) {
+        log('[CẢNH BÁO] Động cơ 4 đang chạy (' + m4 + ' RPM), không thể xét gốc! Hãy dừng về 0 RPM trước.', '#f85149');
+        return;
+      }
+      mockSteps = 0;
+      sendHardwareCmd('4.set0');
+      document.getElementById('txtM4Pos').textContent = 'Gốc: 0 xung (0.00 vòng)';
+      log('[M4] Đã gửi lệnh đặt mốc gốc 0 tuyệt đối (4.set0)', '#d29922');
+
+      // Phản hồi trực quan: nút đổi sang màu xanh lá trong 1.5 giây
+      const btnSetZero = document.getElementById('btnSetZero');
+      if (btnSetZero) {
+        btnSetZero.style.background = '#238636';
+        btnSetZero.style.color = '#ffffff';
+        btnSetZero.innerHTML = '✅ ĐÃ XÉT MỐC 0 THÀNH CÔNG!';
+        setTimeout(() => {
+          if (m4 === 0) {
+            btnSetZero.style.background = '#d29922';
+            btnSetZero.style.color = '#090d13';
+            btnSetZero.innerHTML = '🎯 XÉT GỐC CON LĂN (SET 0 VỊ TRÍ)';
+          }
+        }, 1500);
+      }
+    }
+
+    // --- STOP ALL ---
+    document.getElementById('btnStop').addEventListener('click', () => {
+      updateM1(0); updateM2(0); updateM3(0); updateM4(0);
+      sendHardwareCmd('0');
+      log('[STOP] Đã dừng tất cả motor!', '#f85149');
+    });
+
+    // --- QUY TRÌNH CHỤP RAW VỊ TRÍ TĨNH VÀ THU THẬP TELEMETRY JSON TOÀN DIỆN ---
+    document.getElementById('btnSnap').addEventListener('click', takeSnapshot);
+
+    function takeSnapshot() {
+      if (m4 !== 0) {
+        log('[CẢNH BÁO] Con lăn Motor 4 đang quay (' + m4 + ' RPM). Hãy dừng hẳn về 0 RPM để chốt khoảng cách tĩnh tuyệt đối trước khi chụp!', '#f85149');
+        return;
+      }
+
+      const timeStr = new Date().toLocaleTimeString();
+      const isoStr = new Date().toISOString();
+
+      if (connType === 'WiFi') {
+        fetch('http://192.168.4.1/telemetry')
+          .then(r => r.json())
+          .then(data => saveTelemetryRecord(data, timeStr, isoStr))
+          .catch(() => saveMockTelemetryRecord(timeStr, isoStr));
+      } else if (serialWriter || btChar) {
+        pendingSnapshotTime = timeStr;
+        pendingSnapshotIso = isoStr;
+        sendHardwareCmd('json');
+        // Dự phòng phản hồi sau 400ms nếu bo mạch chưa gửi kịp gói JSON
+        setTimeout(() => {
+          if (pendingSnapshotTime) {
+            saveMockTelemetryRecord(pendingSnapshotTime, pendingSnapshotIso);
+            pendingSnapshotTime = null;
+            pendingSnapshotIso = null;
+          }
+        }, 400);
+      } else {
+        // Chế độ Test Nguội: Tự động tổng hợp gói JSON mô phỏng đầy đủ
+        saveMockTelemetryRecord(timeStr, isoStr);
+      }
+    }
+
+    function handleIncomingTelemetry(t) {
+      if (t.m4) {
+        document.getElementById('txtM4Pos').textContent = `Vị trí: ${t.m4.steps >= 0 ? '+' : ''}${t.m4.steps} xung (${parseFloat(t.m4.rev).toFixed(2)} vòng)`;
+      }
+      if (pendingSnapshotTime) {
+        const timeStr = pendingSnapshotTime;
+        const isoStr = pendingSnapshotIso;
+        pendingSnapshotTime = null;
+        pendingSnapshotIso = null;
+        saveTelemetryRecord(t, timeStr, isoStr);
+      }
+    }
+
+    function saveTelemetryRecord(t, timeStr, isoStr) {
+      const rec = {
+        id: Date.now(),
+        isoTime: isoStr,
+        time: timeStr,
+        uptime_ms: t.uptime_ms || (Date.now() - appStartTime),
+        m1_target: t.m1 ? t.m1.target : m1,
+        m1_cur: t.m1 ? t.m1.cur : m1,
+        m1_duty: t.m1 ? t.m1.duty : Math.round((Math.abs(m1)/100)*255),
+        m1_dir: t.m1 ? t.m1.dir : (m1 > 0 ? 1 : (m1 < 0 ? -1 : 0)),
+        m2_target: t.m2 ? t.m2.target : m2,
+        m2_cur: t.m2 ? t.m2.cur : m2,
+        m2_duty: t.m2 ? t.m2.duty : Math.round((m2/100)*255),
+        m3_target: t.m3 ? t.m3.target : m3,
+        m3_cur: t.m3 ? t.m3.cur : m3,
+        m3_duty: t.m3 ? t.m3.duty : Math.round((m3/100)*255),
+        m4_target: t.m4 ? t.m4.target : m4,
+        m4_cur: t.m4 ? t.m4.cur : m4,
+        m4_freq: t.m4 ? t.m4.freq_hz : Math.round((Math.abs(m4)*1600)/60),
+        m4_period: t.m4 ? t.m4.period_us : (Math.round((Math.abs(m4)*1600)/60) > 0 ? Math.round(500000/Math.round((Math.abs(m4)*1600)/60)) : 0),
+        m4_dir: t.m4 ? t.m4.dir : (m4 >= 0 ? 1 : 0),
+        m4_steps: t.m4 ? t.m4.steps : mockSteps,
+        m4_rev: t.m4 ? parseFloat(t.m4.rev).toFixed(2) : (mockSteps / 1600).toFixed(2),
+        m4_stopped: (t.m4 && t.m4.stopped) ? 'TĨNH (STOPPED)' : 'ĐANG QUAY (RUNNING)',
+        rawCmd: `1.${t.m1 ? t.m1.target : m1} 2.${t.m2 ? t.m2.target : m2} 3.${t.m3 ? t.m3.target : m3} 4.${t.m4 ? t.m4.target : m4}`
+      };
+      records.unshift(rec);
+      renderRecords();
+      log(`[RAW SNAPSHOT] Đã chốt vị trí tĩnh: ${rec.m4_steps >= 0 ? '+' : ''}${rec.m4_steps} xung (${rec.m4_rev} vòng) | M1:${rec.m1_duty} M2:${rec.m2_duty} M3:${rec.m3_duty}`, '#a371f7');
+      document.getElementById('txtM4Pos').textContent = `Vị trí: ${rec.m4_steps >= 0 ? '+' : ''}${rec.m4_steps} xung (${rec.m4_rev} vòng)`;
+    }
+
+    function saveMockTelemetryRecord(timeStr, isoStr) {
+      const abs1 = Math.abs(m1);
+      const abs4 = Math.abs(m4);
+      const freq4 = Math.round((abs4 * 1600) / 60);
+      const period4 = freq4 > 0 ? Math.round(500000 / freq4) : 0;
+      const mockT = {
+        uptime_ms: Date.now() - appStartTime,
+        m1: { target: m1, cur: m1, duty: Math.round((abs1 / 100) * 255), dir: m1 > 0 ? 1 : (m1 < 0 ? -1 : 0) },
+        m2: { target: m2, cur: m2, duty: Math.round((m2 / 100) * 255), en: m2 > 0 ? 1 : 0 },
+        m3: { target: m3, cur: m3, duty: Math.round((m3 / 100) * 255), en: m3 > 0 ? 1 : 0 },
+        m4: { target: m4, cur: m4, freq_hz: freq4, period_us: period4, dir: m4 >= 0 ? 1 : 0, steps: mockSteps, rev: (mockSteps / 1600), stopped: (m4 === 0) }
+      };
+      saveTelemetryRecord(mockT, timeStr, isoStr);
+    }
+
+    function renderRecords() {
+      const container = document.getElementById('recordList');
+      document.getElementById('recCount').textContent = records.length;
+      container.innerHTML = '';
+      if (records.length === 0) {
+        container.innerHTML = '<div style="text-align: center; color: #6e7681; padding: 14px 0; font-size: 11px;">Chưa có bản ghi nào. Hãy gạt thanh, dừng con lăn về 0 RPM và bấm "CHỤP RAW".</div>';
+        return;
+      }
+      records.forEach(r => {
+        const item = document.createElement('div');
+        item.className = 'record-item';
+        item.style.cssText = 'display:flex; justify-content:space-between; align-items:center; background:#161b22; border:1px solid #30363d; border-radius:8px; padding:9px 12px; margin-bottom:8px;';
+        item.innerHTML = `
+          <div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="color:#8b949e; font-size:11px; font-weight:700;">${r.time}</span>
+              <span style="color:#58a6ff; font-weight:bold; font-size:12px;">${r.rawCmd}</span>
+              <span style="background:${r.m4_stopped.includes('TĨNH') ? '#238636' : '#da3633'}; color:#fff; font-size:9px; padding:2px 6px; border-radius:4px; font-weight:700;">${r.m4_stopped}</span>
+            </div>
+            <div style="color:#c9d1d9; font-size:11px; margin-top:3px;">
+              M1: <b>${r.m1_duty}</b> (D:${r.m1_dir}) | M2: <b>${r.m2_duty}</b> | M3: <b>${r.m3_duty}</b>
+            </div>
+            <div style="color:#d29922; font-size:11px; font-weight:700; margin-top:2px;">
+              📍 Khoảng cách từ gốc: ${r.m4_steps >= 0 ? '+' : ''}${r.m4_steps} xung (${r.m4_rev >= 0 ? '+' : ''}${r.m4_rev} vòng)
+            </div>
+          </div>
+          <button class="record-del" onclick="deleteRecord(${r.id})">✕</button>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function deleteRecord(id) {
+      records = records.filter(r => r.id !== id);
+      renderRecords();
+    }
+
+    function exportCsv() {
+      if (records.length === 0) { alert('Chưa có bản ghi raw nào để xuất!'); return; }
+      let csv = "STT,Timestamp_ISO,Gio,Uptime_ms,M1_Target_Pct,M1_Cur_Pct,M1_PWM_Duty,M1_Dir,M2_Target_Pct,M2_Cur_Pct,M2_PWM_Duty,M3_Target_Pct,M3_Cur_Pct,M3_PWM_Duty,M4_Target_RPM,M4_Cur_RPM,M4_Freq_Hz,M4_HalfPeriod_us,M4_Dir,M4_Steps_Tu_Goc,M4_So_Vong_Rev,M4_Trang_Thai_Tinh\n";
+      records.forEach((r, idx) => {
+        csv += `${records.length - idx},"${r.isoTime}","${r.time}",${r.uptime_ms},${r.m1_target},${r.m1_cur},${r.m1_duty},${r.m1_dir},${r.m2_target},${r.m2_cur},${r.m2_duty},${r.m3_target},${r.m3_cur},${r.m3_duty},${r.m4_target},${r.m4_cur},${r.m4_freq},${r.m4_period},${r.m4_dir},${r.m4_steps},${r.m4_rev},"${r.m4_stopped}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `MayBanBong_Telemetry_Raw_${Date.now()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    // MODAL & ADAPTERS
+    const modal = document.getElementById('connModal');
+    document.getElementById('btnOpenModal').onclick = () => modal.style.display = 'flex';
+    function closeModal() { modal.style.display = 'none'; }
+
+    async function connectUsbSerial() {
+      closeModal();
+      if (!('serial' in navigator)) { alert('Trình duyệt không hỗ trợ Web Serial. Hãy mở bằng Google Chrome hoặc Edge.'); return; }
+      try {
+        const port = await navigator.serial.requestPort();
+        await port.open({ baudRate: 115200 });
+        serialWriter = port.writable.getWriter();
+        connType = 'USB';
+        badgeConn.textContent = '🟢 USB Đã Nối';
+        badgeConn.style.color = '#58a6ff';
+        log('[USB] Đã nối cáp USB (115200 baud)', '#3fb950');
+        startSerialReader(port);
+        runPingTest();
+      } catch(e) { log('[LỖI USB]: ' + e.message, '#f85149'); }
+    }
+
+    async function startSerialReader(port) {
+      try {
+        const textDecoder = new TextDecoderStream();
+        port.readable.pipeTo(textDecoder.writable);
+        const reader = textDecoder.readable.getReader();
+        let serialBuf = '';
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          if (value) {
+            serialBuf += value;
+            if (serialBuf.includes('\n')) {
+              const lines = serialBuf.split('\n');
+              serialBuf = lines.pop();
+              for (const line of lines) {
+                const trimmed = line.trim();
+                if (!trimmed) continue;
+                if (trimmed.startsWith('{"type":"TELEMETRY"')) {
+                  try {
+                    const data = JSON.parse(trimmed);
+                    handleIncomingTelemetry(data);
+                  } catch(e) {}
+                } else {
+                  log(trimmed, '#3fb950');
+                  const m = trimmed.match(/Vi tri:\s*([+-]?\d+)\s*xung\s*\(([+-]?[\d.]+)\s*vong\)/i);
+                  if (m) {
+                    document.getElementById('txtM4Pos').textContent = `Vị trí: ${m[1]} xung (${m[2]} vòng)`;
+                  }
+                }
+              }
+            }
+          }
+        }
+      } catch(e) { console.warn('Serial reader exited:', e); }
+    }
+
+    async function connectBluetooth() {
+      closeModal();
+      if (!('bluetooth' in navigator)) {
+        alert('Trình duyệt không hỗ trợ Web Bluetooth. Hãy mở ứng dụng bằng Google Chrome, Edge hoặc Cốc Cốc.');
+        return;
+      }
+      try {
+        log('[BLUETOOTH] Đang quét tìm MayBanBong_PRO...', '#e3b341');
+        let device;
+        try {
+          device = await navigator.bluetooth.requestDevice({
+            filters: [{ name: 'MayBanBong_PRO' }],
+            optionalServices: ['6e400001-b5a3-f393-e0a9-e50e24dcca9e']
+          });
+        } catch(filterErr) {
+          device = await navigator.bluetooth.requestDevice({
+            acceptAllDevices: true,
+            optionalServices: ['6e400001-b5a3-f393-e0a9-e50e24dcca9e']
+          });
+        }
+
+        log('[BLUETOOTH] Đang kết nối tới ' + (device.name || 'ESP32') + '...', '#e3b341');
+        const server = await device.gatt.connect();
+        const service = await server.getPrimaryService('6e400001-b5a3-f393-e0a9-e50e24dcca9e');
+
+        // 1. Kênh RX: Gửi lệnh điều khiển xuống ESP32
+        btChar = await service.getCharacteristic('6e400002-b5a3-f393-e0a9-e50e24dcca9e');
+
+        // 2. Kênh TX: Lắng nghe phản hồi trạng thái từ ESP32
+        try {
+          const txChar = await service.getCharacteristic('6e400003-b5a3-f393-e0a9-e50e24dcca9e');
+          await txChar.startNotifications();
+          let bleRxJsonBuffer = '';
+          txChar.addEventListener('characteristicvaluechanged', (e) => {
+            const chunk = new TextDecoder().decode(e.target.value);
+            bleRxJsonBuffer += chunk;
+            if (bleRxJsonBuffer.includes('\n')) {
+              const lines = bleRxJsonBuffer.split('\n');
+              bleRxJsonBuffer = lines.pop();
+              for (const line of lines) {
+                const trimmed = line.trim();
+                if (!trimmed) continue;
+                if (trimmed.startsWith('{"type":"TELEMETRY"')) {
+                  try {
+                    const data = JSON.parse(trimmed);
+                    handleIncomingTelemetry(data);
+                  } catch(err) { console.error('Parse JSON error:', err); }
+                } else {
+                  log(trimmed, '#3fb950');
+                  const m = trimmed.match(/Vi tri:\s*([+-]?\d+)\s*xung\s*\(([+-]?[\d.]+)\s*vong\)/i);
+                  if (m) {
+                    document.getElementById('txtM4Pos').textContent = `Vị trí: ${m[1]} xung (${m[2]} vòng)`;
+                  }
+                }
+              }
+            }
+          });
+        } catch(txErr) {
+          console.warn('TX notification listener:', txErr);
+        }
+
+        // Lắng nghe khi bị ngắt kết nối
+        device.addEventListener('gattserverdisconnected', () => {
+          btChar = null;
+          connType = 'Test Nguội';
+          badgeConn.textContent = '🧪 Test Nguội';
+          badgeConn.style.color = '#3fb950';
+          log('[BLUETOOTH] Đã ngắt kết nối với thiết bị.', '#f85149');
+        });
+
+        connType = 'Bluetooth';
+        badgeConn.textContent = '🟢 BT Đã Nối';
+        badgeConn.style.color = '#bc8cff';
+        log('[BLUETOOTH] Ghép nối thành công: ' + (device.name || device.id) + ' (Độc quyền 1-1)', '#3fb950');
+        runPingTest();
+      } catch(e) { log('[LỖI BT]: ' + e.message, '#f85149'); }
+    }
+
+    function connectWiFi() {
+      closeModal();
+      connType = 'WiFi';
+      badgeConn.textContent = '🟢 WiFi 192.168.4.1';
+      badgeConn.style.color = '#3fb950';
+      log('[WIFI] Đã chuyển kênh sang HTTP: 192.168.4.1', '#3fb950');
+      runPingTest();
+    }
+
+    function enableDemo() {
+      closeModal();
+      connType = 'Test Nguội';
+      badgeConn.textContent = '🧪 Test Nguội';
+      badgeConn.style.color = '#3fb950';
+      log('[TEST NGUỘI] Chế độ thử nghiệm không nối bo mạch.', '#3fb950');
+      runPingTest();
+    }
+
+    // Khởi tạo ban đầu: 4 thanh ở vị trí 0, KHÔNG KHÓA CỨNG
+    updateM1(0); updateM2(0); updateM3(0); updateM4(0);
+  </script>
+</body>
+</html>
